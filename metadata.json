@@ -1,0 +1,6 @@
+{
+  "name": "Loopia",
+  "description": "Share YouTube, TikTok, and Instagram video links, design text posters, join groups and pages, and chat live with creators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

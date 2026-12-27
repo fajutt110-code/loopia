@@ -1,0 +1,348 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Public Creator Profile",
+      "description": "Publicly discoverable creator profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
+        "bio": { "type": "string", "maxLength": 240 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "bio", "photoURL", "youtubeUrl", "tiktokUrl", "instagramUrl", "isPublic", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "Private User Info",
+      "description": "Isolated PII document readable only by its owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Social Post",
+      "description": "Text post, styled poster card, or external video link (YouTube, TikTok, Instagram).",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "postType": { "type": "string", "enum": ["text", "poster", "video_link"] },
+        "text": { "type": "string", "maxLength": 1500 },
+        "posterTheme": { "type": "string", "enum": ["none", "cobalt", "charcoal", "emerald", "amber", "rose", "slate"] },
+        "posterImageUrl": { "type": "string", "maxLength": 500 },
+        "platform": { "type": "string", "enum": ["none", "youtube", "tiktok", "instagram"] },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "videoId": { "type": "string", "maxLength": 120 },
+        "promoHandle": { "type": "string", "maxLength": 100 },
+        "spaceType": { "type": "string", "enum": ["feed", "group", "page"] },
+        "spaceId": { "type": "string", "maxLength": 128 },
+        "spaceName": { "type": "string", "maxLength": 80 },
+        "isPublic": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "isFeatured": { "type": "boolean" },
+        "featuredUntilMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorPhoto", "postType", "text", "posterTheme", "posterImageUrl", "platform", "videoUrl", "videoId", "promoHandle", "spaceType", "spaceId", "spaceName", "isPublic", "likesCount", "commentsCount", "viewsCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "Post Like",
+      "description": "Per-user like document stored in post subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Post Comment",
+      "description": "Comment document attached to a post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorHandle", "authorPhoto", "text", "createdAt"]
+    },
+    "Group": {
+      "title": "Community Group",
+      "description": "Public group where joined members can share posts and video links.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["Creators", "Entertainment", "Travel", "Tech", "Music", "Lifestyle", "Education", "Gaming"] },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "isPublic": { "type": "boolean" },
+        "membersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "category", "coverUrl", "creatorId", "creatorName", "isPublic", "membersCount", "createdAt", "updatedAt"]
+    },
+    "GroupMember": {
+      "title": "Group Member",
+      "description": "Membership record inside a group.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "joinedAt"]
+    },
+    "Page": {
+      "title": "Creator Page",
+      "description": "Public brand or creator page with followers and owner publishing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["Creator", "Brand", "Music", "Travel", "Tech", "Education", "Comedy", "News"] },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "externalUrl": { "type": "string", "maxLength": 300 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "isPublic": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "handle", "description", "category", "coverUrl", "externalUrl", "ownerId", "ownerName", "isPublic", "followersCount", "createdAt", "updatedAt"]
+    },
+    "PageFollower": {
+      "title": "Page Follower",
+      "description": "Follower record inside a page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "followedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "followedAt"]
+    },
+    "Conversation": {
+      "title": "Direct Message Conversation",
+      "description": "One-to-one chat thread between two authenticated creators.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "peerAId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "peerAName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "peerAPhoto": { "type": "string", "maxLength": 500 },
+        "peerBId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "peerBName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "peerBPhoto": { "type": "string", "maxLength": 500 },
+        "lastMessage": { "type": "string", "maxLength": 300 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "peerAId", "peerAName", "peerAPhoto", "peerBId", "peerBName", "peerBPhoto", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Message sent inside a direct conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "text", "createdAt"]
+    },
+    "UserLimits": {
+      "title": "User Fair-Use Limits",
+      "description": "Per-user daily and lifetime free-tier usage counters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dayKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "dailyPosts": { "type": "integer" },
+        "dailyComments": { "type": "integer" },
+        "dailyMessages": { "type": "integer" },
+        "pagesCreated": { "type": "integer" },
+        "groupsCreated": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dayKey", "dailyPosts", "dailyComments", "dailyMessages", "pagesCreated", "groupsCreated", "updatedAt"]
+    },
+    "PageLimits": {
+      "title": "Page Daily Posting Limits",
+      "description": "Daily posting counter for a specific page (max 2 posts/day).",
+      "type": "object",
+      "properties": {
+        "pageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dayKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "dailyPosts": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pageId", "ownerId", "dayKey", "dailyPosts", "updatedAt"]
+    },
+    "SignupStats": {
+      "title": "Daily Signup Stats",
+      "description": "Global daily new account creation counter.",
+      "type": "object",
+      "properties": {
+        "dayKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "count": { "type": "integer" },
+        "maxDaily": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dayKey", "count", "maxDaily", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "App Settings",
+      "description": "Admin-managed monetization and signup configuration.",
+      "type": "object",
+      "properties": {
+        "paidLoginEnabled": { "type": "boolean" },
+        "loginFeeRs": { "type": "integer" },
+        "proFeeRs": { "type": "integer" },
+        "featuredFeeRs": { "type": "integer" },
+        "featuredDays": { "type": "integer" },
+        "proDays": { "type": "integer" },
+        "jazzCashNumber": { "type": "string", "minLength": 5, "maxLength": 20 },
+        "jazzCashName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "whatsappNumber": { "type": "string", "minLength": 5, "maxLength": 20 },
+        "maxDailySignups": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paidLoginEnabled", "loginFeeRs", "proFeeRs", "featuredFeeRs", "featuredDays", "proDays", "jazzCashNumber", "jazzCashName", "whatsappNumber", "maxDailySignups", "updatedAt"]
+    },
+    "UserEntitlement": {
+      "title": "User Entitlement",
+      "description": "Admin-verified paid login and Creator Pro status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "loginApproved": { "type": "boolean" },
+        "isPro": { "type": "boolean" },
+        "proUntilMs": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "loginApproved", "isPro", "proUntilMs", "updatedAt"]
+    },
+    "PaymentRequest": {
+      "title": "JazzCash Payment Request",
+      "description": "User-submitted payment verification request reviewed by admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "userHandle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
+        "plan": { "type": "string", "enum": ["paid_login", "creator_pro", "featured_post"] },
+        "amountRs": { "type": "integer" },
+        "tid": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "senderNumber": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "targetPostId": { "type": "string", "maxLength": 128 },
+        "targetPostText": { "type": "string", "maxLength": 140 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userHandle", "plan", "amountRs", "tid", "senderNumber", "targetPostId", "targetPostText", "status", "adminNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public creator profiles without PII."
+    },
+    "/userPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user PII readable only by owner."
+    },
+    "/userLimits/{userId}": {
+      "schema": { "$ref": "#/entities/UserLimits" },
+      "description": "Per-user daily and lifetime fair-use limits."
+    },
+    "/pageLimits/{pageId}": {
+      "schema": { "$ref": "#/entities/PageLimits" },
+      "description": "Per-page daily post limit tracker."
+    },
+    "/signupStats/{dayKey}": {
+      "schema": { "$ref": "#/entities/SignupStats" },
+      "description": "Global daily account signup cap."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Public feed posts, styled text posters, and video link shares."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user like marker for atomic like counts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments attached to a post."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Community groups."
+    },
+    "/groups/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/GroupMember" },
+      "description": "Group member records."
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/Page" },
+      "description": "Creator and brand pages."
+    },
+    "/pages/{pageId}/followers/{userId}": {
+      "schema": { "$ref": "#/entities/PageFollower" },
+      "description": "Page follower records."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "1-on-1 direct message conversation metadata."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages inside a conversation."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global admin-controlled payment and paid-login settings."
+    },
+    "/entitlements/{userId}": {
+      "schema": { "$ref": "#/entities/UserEntitlement" },
+      "description": "Admin-verified Creator Pro and login approval state."
+    },
+    "/paymentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "JazzCash TID verification requests awaiting admin review."
+    }
+  }
+}
