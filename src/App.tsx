@@ -75,6 +75,8 @@ import { PostCard } from './components/PostCard';
 import { PostingRulesModal } from './components/PostingRulesModal';
 import { ProfileView } from './components/ProfileView';
 import { ReelsView } from './components/ReelsView';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 
 type FeedFilter = 'all' | 'video_link' | 'poster' | 'youtube' | 'tiktok' | 'instagram';
 
@@ -594,8 +596,13 @@ export default function App() {
           <button
             type="button"
             onClick={() => handleNavClick('feed')}
-            className="font-display text-xl font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 cursor-pointer"
           >
+            <img
+              src="/pwa-192x192.png"
+              alt=""
+              className="w-7 h-7 rounded-lg shrink-0"
+            />
             Loopia
           </button>
 
@@ -773,6 +780,7 @@ export default function App() {
                     Admin Panel
                   </button>
                 )}
+                <PWAInstallButton variant="menu" />
               </div>
               <div className="bg-white rounded-2xl border border-[#E8EBF0] px-4 py-3 text-xs text-[#5B6472] flex items-center justify-between">
                 <span>Posts today</span>
@@ -1193,6 +1201,8 @@ export default function App() {
         open={rulesModalOpen}
         onClose={() => setRulesModalOpen(false)}
       />
+
+      <OfflineIndicator />
     </div>
   );
 }

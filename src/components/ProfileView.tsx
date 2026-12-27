@@ -17,6 +17,7 @@ import { Avatar } from './Avatar';
 import { CreatorDashboard } from './CreatorDashboard';
 import { PostCard } from './PostCard';
 import { ProPromotionSection } from './ProPromotionSection';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface ProfileViewProps {
   profileId: string;
@@ -205,9 +206,10 @@ export function ProfileView({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {isMe ? (
               <>
+                <PWAInstallButton variant="pill" />
                 <button
                   type="button"
                   onClick={() => setEditing((v) => !v)}

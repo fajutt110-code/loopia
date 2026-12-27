@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Play, Layers, Users, MessageCircle } from 'lucide-react';
 import { APP_IMAGES } from '../utils/assets';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface LandingViewProps {
   onSignIn: () => Promise<void>;
@@ -24,7 +25,12 @@ export function LandingView({ onSignIn, errorMessage }: LandingViewProps) {
       {/* Top Bar Contract: 1-line brand + clean links + 1 primary CTA */}
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E8EBF0]">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-8">
-          <span className="font-display text-xl font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0">
+          <span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0">
+            <img
+              src="/pwa-192x192.png"
+              alt=""
+              className="w-7 h-7 rounded-lg shrink-0"
+            />
             Loopia
           </span>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5B6472]">
@@ -77,6 +83,7 @@ export function LandingView({ onSignIn, errorMessage }: LandingViewProps) {
                 {signingIn ? 'Connecting Google...' : 'Continue with Google'}
                 <ArrowRight className="w-4 h-4" />
               </button>
+              <PWAInstallButton variant="hero" />
             </div>
 
             {errorMessage && (
