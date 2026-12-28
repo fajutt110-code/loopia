@@ -37,6 +37,7 @@ import {
   type UserLimits,
 } from '../utils/limits';
 import { checkContentModeration } from '../utils/moderation';
+import { rankPosts } from '../utils/ranking';
 import {
   formatCompactCount,
   formatRelativeTime,
@@ -52,6 +53,9 @@ interface ReelsViewProps {
   userLimits: UserLimits;
   isPro?: boolean;
   isAdmin?: boolean;
+  proUserIds?: Set<string>;
+  joinedGroupIds?: Set<string>;
+  followedPageIds?: Set<string>;
   onLimitsChanged: (next: UserLimits) => void;
   onOpenCreateVideo: () => void;
   onOpenAuthor: (authorId: string) => void;
@@ -63,6 +67,9 @@ export function ReelsView({
   userLimits,
   isPro = false,
   isAdmin = false,
+  proUserIds,
+  joinedGroupIds,
+  followedPageIds,
   onLimitsChanged,
   onOpenCreateVideo,
   onOpenAuthor,
@@ -79,9 +86,16 @@ export function ReelsView({
 
   const videoPosts = useMemo(() => {
     const onlyVideos = posts.filter((p) => p.postType === 'video_link' && p.videoUrl);
-    if (platformFilter === 'all') return onlyVideos;
-    return onlyVideos.filter((p) => p.platform === platformFilter);
-  }, [posts, platformFilter]);
+    const filtered =
+      platformFilter === 'all'
+        ? onlyVideos
+        : onlyVideos.filter((p) => p.platform === platformFilter);
+    return rankPosts(filtered, 'for_you', {
+      proUserIds,
+      joinedGroupIds,
+      followedPageIds,
+    });
+  }, [posts, platformFilter, proUserIds, joinedGroupIds, followedPageIds]);
 
   const safeIndex = videoPosts.length > 0 ? Math.min(activeIndex, videoPosts.length - 1) : 0;
   const currentPost = videoPosts[safeIndex] || null;

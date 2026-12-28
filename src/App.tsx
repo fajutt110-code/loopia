@@ -14,8 +14,10 @@ import {
 } from 'firebase/firestore';
 import {
   BadgeCheck,
+  Clock,
   Compass,
   Flag,
+  Flame,
   Home,
   MessageCircle,
   PlaySquare,
@@ -56,12 +58,12 @@ import {
   DEFAULT_APP_SETTINGS,
   getEffectiveLimits,
   getTodayDayKey,
-  isPostCurrentlyFeatured,
   isProActive,
   normalizeUserLimits,
   type UserLimits,
 } from './utils/limits';
 import { loadSampleCommunity } from './utils/seedData';
+import { rankPosts, type FeedSortMode } from './utils/ranking';
 import { buildConversationId, sanitizeHandle, sanitizeHttpsUrl } from './utils/videoLinks';
 import { AdminView } from './components/AdminView';
 import { Avatar } from './components/Avatar';
@@ -95,6 +97,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<NavTab>('feed');
   const [feedFilter, setFeedFilter] = useState<FeedFilter>('all');
+  const [feedSortMode, setFeedSortMode] = useState<FeedSortMode>('for_you');
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
@@ -444,13 +447,12 @@ export default function App() {
         : feedFilter === 'video_link' || feedFilter === 'poster'
           ? posts.filter((p) => p.postType === feedFilter)
           : posts.filter((p) => p.platform === feedFilter);
-    // Pin currently-active Featured Promotion posts at the top
-    return [...base].sort((a, b) => {
-      const af = isPostCurrentlyFeatured(a) ? 1 : 0;
-      const bf = isPostCurrentlyFeatured(b) ? 1 : 0;
-      return bf - af;
+    return rankPosts(base, feedSortMode, {
+      proUserIds,
+      joinedGroupIds,
+      followedPageIds,
     });
-  }, [posts, feedFilter]);
+  }, [posts, feedFilter, feedSortMode, proUserIds, joinedGroupIds, followedPageIds]);
 
   const handleSignIn = async () => {
     setAuthError('');
@@ -832,31 +834,60 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Filter Tabs */}
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#EAECEF] overflow-x-auto no-scrollbar">
-                {(
-                  [
-                    ['all', 'All'],
-                    ['video_link', 'Videos'],
-                    ['poster', 'Posters'],
-                    ['youtube', 'YouTube'],
-                    ['tiktok', 'TikTok'],
-                    ['instagram', 'Instagram'],
-                  ] as const
-                ).map(([value, label]) => (
+              {/* Ranking Mode & Category Filter */}
+              <div className="space-y-2">
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white border border-[#E8EBF0]">
                   <button
-                    key={value}
                     type="button"
-                    onClick={() => setFeedFilter(value)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      feedFilter === value
-                        ? 'bg-white text-[#111827] shadow-sm'
-                        : 'text-[#5B6472] hover:text-[#111827]'
+                    onClick={() => setFeedSortMode('for_you')}
+                    className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      feedSortMode === 'for_you'
+                        ? 'bg-[#2563EB] text-white shadow-sm'
+                        : 'text-[#5B6472] hover:bg-[#F7F8FA] hover:text-[#111827]'
                     }`}
                   >
-                    {label}
+                    <Flame className="w-3.5 h-3.5" />
+                    For You
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => setFeedSortMode('latest')}
+                    className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      feedSortMode === 'latest'
+                        ? 'bg-[#111827] text-white shadow-sm'
+                        : 'text-[#5B6472] hover:bg-[#F7F8FA] hover:text-[#111827]'
+                    }`}
+                  >
+                    <Clock className="w-3.5 h-3.5" />
+                    Latest
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-[#EAECEF] overflow-x-auto no-scrollbar">
+                  {(
+                    [
+                      ['all', 'All'],
+                      ['video_link', 'Videos'],
+                      ['poster', 'Posters'],
+                      ['youtube', 'YouTube'],
+                      ['tiktok', 'TikTok'],
+                      ['instagram', 'Instagram'],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setFeedFilter(value)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        feedFilter === value
+                          ? 'bg-white text-[#111827] shadow-sm'
+                          : 'text-[#5B6472] hover:text-[#111827]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Feed Posts */}
@@ -1031,6 +1062,9 @@ export default function App() {
               userLimits={normalizedLimits}
               isPro={isCurrentUserPro}
               isAdmin={isAdmin}
+              proUserIds={proUserIds}
+              joinedGroupIds={joinedGroupIds}
+              followedPageIds={followedPageIds}
               onLimitsChanged={setUserLimits}
               onOpenCreateVideo={() => openCreateModal('video_link')}
               onOpenAuthor={handleOpenAuthor}
