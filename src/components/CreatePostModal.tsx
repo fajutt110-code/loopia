@@ -362,20 +362,20 @@ export function CreatePostModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1220]/55 backdrop-blur-sm p-0 sm:p-4 fade-in-soft"
       role="dialog"
       aria-modal="true"
       aria-label="Create post"
     >
-      <div className="w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-2xl border border-[#E8EBF0] max-h-[92vh] flex flex-col overflow-hidden shadow-xl">
+      <div className="w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E9F0] max-h-[92vh] flex flex-col overflow-hidden shadow-2xl sheet-enter">
         <div className="w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5 sm:hidden" />
 
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8EBF0]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#EEF1F6]">
           <div>
-            <h2 className="font-display text-lg font-semibold text-[#111827]">
+            <h2 className="font-display text-lg font-bold tracking-[-0.015em] text-[#0B1220]">
               Create Post
             </h2>
-            <p className="text-xs text-[#5B6472] mt-0.5 tabular-nums">
+            <p className="text-xs text-[#525E70] mt-0.5 tabular-nums">
               {isPageTarget
                 ? `Page limit: ${effectiveLimits.maxDailyPagePosts} posts/day`
                 : `Profile posts remaining today: ${remainingProfilePosts} / ${effectiveLimits.maxDailyProfilePosts}`}
@@ -385,7 +385,7 @@ export function CreatePostModal({
             <button
               type="button"
               onClick={onOpenRules}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#2563EB] hover:bg-blue-50 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#2563EB] hover:bg-[#EEF4FF] transition-colors cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               Rules
@@ -394,7 +394,7 @@ export function CreatePostModal({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="p-2 rounded-lg text-[#64748B] hover:bg-[#F3F4F6] hover:text-[#111827] cursor-pointer"
+              className="p-2 rounded-xl text-[#838FA1] hover:bg-[#F3F5F8] hover:text-[#0B1220] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -403,17 +403,17 @@ export function CreatePostModal({
 
         <form onSubmit={handleSubmit} className="overflow-y-auto p-5 space-y-4">
           {/* Post type segmented control */}
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F3F4F6]">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F3F5F8]">
             <button
               type="button"
               onClick={() => {
                 setPostType('video_link');
                 setError('');
               }}
-              className={`flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 postType === 'video_link'
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#5B6472] hover:text-[#111827]'
+                  ? 'bg-white text-[#0B1220] shadow-xs'
+                  : 'text-[#525E70] hover:text-[#0B1220]'
               }`}
             >
               <Video className="w-4 h-4 shrink-0" />
@@ -425,10 +425,10 @@ export function CreatePostModal({
                 setPostType('poster');
                 setError('');
               }}
-              className={`flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 postType === 'poster'
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#5B6472] hover:text-[#111827]'
+                  ? 'bg-white text-[#0B1220] shadow-xs'
+                  : 'text-[#525E70] hover:text-[#0B1220]'
               }`}
             >
               <ImageIcon className="w-4 h-4 shrink-0" />
@@ -440,10 +440,10 @@ export function CreatePostModal({
                 setPostType('text');
                 setError('');
               }}
-              className={`flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 postType === 'text'
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#5B6472] hover:text-[#111827]'
+                  ? 'bg-white text-[#0B1220] shadow-xs'
+                  : 'text-[#525E70] hover:text-[#0B1220]'
               }`}
             >
               <FileText className="w-4 h-4 shrink-0" />
@@ -453,13 +453,13 @@ export function CreatePostModal({
 
           {/* Destination selector */}
           <div>
-            <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+            <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
               Post destination
             </label>
             <select
               value={destinationKey}
               onChange={(e) => setDestinationKey(e.target.value)}
-              className="w-full h-11 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="input-pro w-full h-11 px-3 text-sm"
             >
               <option value="feed:">Public Feed</option>
               {joinedGroups.map((g) => (
@@ -479,7 +479,7 @@ export function CreatePostModal({
           {postType === 'video_link' && (
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   YouTube, TikTok, or Instagram URL
                 </label>
                 <input
@@ -489,7 +489,7 @@ export function CreatePostModal({
                   onChange={(e) => setVideoUrlInput(e.target.value)}
                   maxLength={500}
                   placeholder="youtube.com/watch?v=... or TikTok / Instagram link"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-11 px-3.5 text-sm"
                 />
                 {videoUrlInput.trim() && (
                   <p
@@ -522,7 +522,7 @@ export function CreatePostModal({
               )}
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Source account mention / promo handle (clickable)
                 </label>
                 <input
@@ -534,7 +534,7 @@ export function CreatePostModal({
                   }}
                   maxLength={100}
                   placeholder="@sourcechannel"
-                  className="w-full h-10 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-10 px-3.5 text-sm"
                 />
               </div>
             </div>
@@ -544,7 +544,7 @@ export function CreatePostModal({
           {postType === 'poster' && (
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Poster theme
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -553,10 +553,10 @@ export function CreatePostModal({
                       key={t}
                       type="button"
                       onClick={() => setPosterTheme(t)}
-                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                         posterTheme === t
-                          ? 'border-[#2563EB] bg-blue-50 text-[#1E3A8A]'
-                          : 'border-[#E8EBF0] bg-white text-[#5B6472] hover:border-slate-300'
+                          ? 'border-[#2563EB] bg-[#EEF4FF] text-[#1E3A8A]'
+                          : 'border-[#E5E9F0] bg-white text-[#525E70] hover:border-[#CFD6E2]'
                       }`}
                     >
                       <span className={`w-3 h-3 rounded-full ${POSTER_THEME_CLASSES[t].swatch}`} />
@@ -567,7 +567,7 @@ export function CreatePostModal({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Optional poster photo URL (https) or pick a preset
                 </label>
                 <input
@@ -576,7 +576,7 @@ export function CreatePostModal({
                   onChange={(e) => setPosterImageUrl(e.target.value)}
                   maxLength={500}
                   placeholder="https://... (leave empty for color quote poster)"
-                  className="w-full h-10 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-10 px-3.5 text-sm"
                 />
                 <div className="flex items-center gap-2 mt-2 overflow-x-auto no-scrollbar pb-1">
                   {COVER_PRESETS.map((preset) => (
@@ -584,10 +584,10 @@ export function CreatePostModal({
                       key={preset.url}
                       type="button"
                       onClick={() => setPosterImageUrl(preset.url)}
-                      className={`shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 transition-colors cursor-pointer ${
+                      className={`shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
                         posterImageUrl === preset.url
-                          ? 'border-[#2563EB]'
-                          : 'border-transparent'
+                          ? 'border-[#2563EB] scale-[1.03]'
+                          : 'border-transparent opacity-80 hover:opacity-100'
                       }`}
                       title={preset.label}
                     >
@@ -602,7 +602,7 @@ export function CreatePostModal({
                     <button
                       type="button"
                       onClick={() => setPosterImageUrl('')}
-                      className="shrink-0 px-2.5 py-1.5 rounded-lg text-xs text-[#5B6472] hover:bg-[#F3F4F6] cursor-pointer"
+                      className="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#525E70] hover:bg-[#F3F5F8] cursor-pointer"
                     >
                       Clear
                     </button>
@@ -612,13 +612,13 @@ export function CreatePostModal({
 
               {!safePreviewImage && (
                 <div
-                  className={`${selectedTheme.bg} rounded-xl px-6 py-8 text-center min-h-[140px] flex flex-col items-center justify-center`}
+                  className={`${selectedTheme.bg} rounded-2xl px-6 py-8 text-center min-h-[140px] flex flex-col items-center justify-center`}
                 >
-                  <p className={`font-display text-lg font-semibold text-balance ${selectedTheme.text}`}>
+                  <p className={`font-display text-lg font-bold text-balance ${selectedTheme.text}`}>
                     {text.trim() || 'Your poster headline preview'}
                   </p>
                   {promoHandle.trim() && (
-                    <span className={`mt-2 text-xs ${selectedTheme.sub}`}>
+                    <span className={`mt-2 text-xs font-medium ${selectedTheme.sub}`}>
                       {promoHandle.trim()}
                     </span>
                   )}
@@ -629,7 +629,7 @@ export function CreatePostModal({
 
           {/* Main text / caption */}
           <div>
-            <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+            <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
               {postType === 'video_link'
                 ? 'Caption (optional)'
                 : postType === 'poster'
@@ -648,33 +648,33 @@ export function CreatePostModal({
                     ? 'Write a bold message for your poster...'
                     : 'Share an update, question, or announcement...'
               }
-              className="w-full p-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB] focus:bg-white resize-none"
+              className="input-pro w-full p-3.5 text-sm resize-none"
             />
-            <div className="flex items-center justify-between text-[11px] text-[#64748B] mt-1">
+            <div className="flex items-center justify-between text-[11px] text-[#838FA1] mt-1.5">
               <span>Bold &amp; glamorous fashion allowed · No nudity or explicit content</span>
-              <span className="tabular-nums">{text.length}/1500</span>
+              <span className="tabular-nums font-medium">{text.length}/1500</span>
             </div>
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
+            <div className="flex items-start gap-2 text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 fade-in-soft">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F1F5F9]">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#EEF1F6]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#5B6472] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#525E70] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer disabled:opacity-50"
+              className="btn-primary px-5 py-2.5 text-sm cursor-pointer disabled:opacity-50"
             >
               {submitting ? 'Publishing...' : 'Publish Post'}
             </button>

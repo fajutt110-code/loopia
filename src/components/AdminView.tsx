@@ -404,18 +404,18 @@ export function AdminView({
   return (
     <div className="space-y-5">
       {/* Header + KPIs */}
-      <div className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-4">
+      <div className="surface-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-2xl font-bold text-[#111827] flex items-center gap-2">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0B1220] flex items-center gap-2">
               <Shield className="w-5 h-5 text-[#2563EB]" />
               Admin Panel
             </h2>
-            <p className="text-xs text-[#5B6472] mt-0.5">
+            <p className="text-xs text-[#525E70] mt-0.5">
               Visible &amp; unlocked only for {ADMIN_EMAIL}
             </p>
           </div>
-          <span className="text-xs font-medium text-[#5B6472] tabular-nums">
+          <span className="text-xs font-medium text-[#525E70] tabular-nums">
             Login Mode:{' '}
             <strong className={appSettings.paidLoginEnabled ? 'text-[#2563EB]' : 'text-emerald-700'}>
               {appSettings.paidLoginEnabled ? `Paid (Rs. ${appSettings.loginFeeRs})` : 'Free'}
@@ -424,40 +424,40 @@ export function AdminView({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
-          <div className="rounded-xl bg-[#F7F8FA] px-3.5 py-3">
-            <p className="text-[#64748B]">Total Accounts</p>
-            <p className="font-display text-xl font-bold text-[#111827] tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#F6F8FB] px-3.5 py-3">
+            <p className="text-[#525E70] font-medium">Total Accounts</p>
+            <p className="font-display text-xl font-bold tracking-[-0.02em] text-[#0B1220] tabular-nums mt-0.5">
               {formatCompactCount(displayedAccountsCount)}
             </p>
           </div>
-          <div className="rounded-xl bg-[#F7F8FA] px-3.5 py-3">
-            <p className="text-[#64748B]">Signups Today</p>
-            <p className="font-display text-xl font-bold text-[#111827] tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#F6F8FB] px-3.5 py-3">
+            <p className="text-[#525E70] font-medium">Signups Today</p>
+            <p className="font-display text-xl font-bold tracking-[-0.02em] text-[#0B1220] tabular-nums mt-0.5">
               {signupsToday}
-              <span className="text-xs font-normal text-[#64748B]">/{appSettings.maxDailySignups}</span>
+              <span className="text-xs font-medium text-[#838FA1]">/{appSettings.maxDailySignups}</span>
             </p>
           </div>
-          <div className="rounded-xl bg-[#F7F8FA] px-3.5 py-3">
-            <p className="text-[#64748B]">Total Posts</p>
-            <p className="font-display text-xl font-bold text-[#111827] tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#F6F8FB] px-3.5 py-3">
+            <p className="text-[#525E70] font-medium">Total Posts</p>
+            <p className="font-display text-xl font-bold tracking-[-0.02em] text-[#0B1220] tabular-nums mt-0.5">
               {formatCompactCount(displayedPostsCount)}
             </p>
           </div>
-          <div className="rounded-xl bg-[#F7F8FA] px-3.5 py-3">
-            <p className="text-[#64748B]">Pending TIDs</p>
-            <p className="font-display text-xl font-bold text-amber-700 tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#F6F8FB] px-3.5 py-3">
+            <p className="text-[#525E70] font-medium">Pending TIDs</p>
+            <p className="font-display text-xl font-bold tracking-[-0.02em] text-amber-700 tabular-nums mt-0.5">
               {pendingCount}
             </p>
           </div>
-          <div className="rounded-xl bg-[#F7F8FA] px-3.5 py-3">
-            <p className="text-[#64748B]">Approved</p>
-            <p className="font-display text-xl font-bold text-emerald-700 tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#F6F8FB] px-3.5 py-3">
+            <p className="text-[#525E70] font-medium">Approved</p>
+            <p className="font-display text-xl font-bold tracking-[-0.02em] text-emerald-700 tabular-nums mt-0.5">
               Rs. {approvedRevenue}
             </p>
           </div>
-          <div className="rounded-xl bg-[#F7F8FA] px-3.5 py-3">
-            <p className="text-[#64748B]">Active Pro</p>
-            <p className="font-display text-xl font-bold text-[#2563EB] tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#F6F8FB] px-3.5 py-3">
+            <p className="text-[#525E70] font-medium">Active Pro</p>
+            <p className="font-display text-xl font-bold tracking-[-0.02em] text-[#2563EB] tabular-nums mt-0.5">
               {activeProList.length}
             </p>
           </div>
@@ -465,19 +465,19 @@ export function AdminView({
       </div>
 
       {notice && (
-        <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 fade-in-soft">
           <Check className="w-4 h-4 shrink-0" />
           <span>{notice}</span>
         </div>
       )}
 
       {/* Section Tabs */}
-      <div className="flex items-center gap-1 p-1 rounded-xl bg-[#EAECEF] overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-1 p-1 rounded-xl bg-[#E8ECF2] overflow-x-auto no-scrollbar">
         <button
           type="button"
           onClick={() => setSection('requests')}
-          className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 ${
-            section === 'requests' ? 'bg-white text-[#111827] shadow-sm' : 'text-[#5B6472]'
+          className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            section === 'requests' ? 'bg-white text-[#0B1220] shadow-xs' : 'text-[#525E70] hover:text-[#0B1220]'
           }`}
         >
           Payments ({pendingCount})
@@ -488,8 +488,8 @@ export function AdminView({
             setSection('posts');
             setSearchQuery('');
           }}
-          className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 ${
-            section === 'posts' ? 'bg-white text-[#111827] shadow-sm' : 'text-[#5B6472]'
+          className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            section === 'posts' ? 'bg-white text-[#0B1220] shadow-xs' : 'text-[#525E70] hover:text-[#0B1220]'
           }`}
         >
           Posts ({posts.length})
@@ -500,8 +500,8 @@ export function AdminView({
             setSection('accounts');
             setSearchQuery('');
           }}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 ${
-            section === 'accounts' ? 'bg-white text-[#111827] shadow-sm' : 'text-[#5B6472]'
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            section === 'accounts' ? 'bg-white text-[#0B1220] shadow-xs' : 'text-[#525E70] hover:text-[#0B1220]'
           }`}
         >
           <Users className="w-3.5 h-3.5" />
@@ -510,8 +510,8 @@ export function AdminView({
         <button
           type="button"
           onClick={() => setSection('pro')}
-          className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 ${
-            section === 'pro' ? 'bg-white text-[#111827] shadow-sm' : 'text-[#5B6472]'
+          className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            section === 'pro' ? 'bg-white text-[#0B1220] shadow-xs' : 'text-[#525E70] hover:text-[#0B1220]'
           }`}
         >
           Active Pro ({activeProList.length})
@@ -519,8 +519,8 @@ export function AdminView({
         <button
           type="button"
           onClick={() => setSection('settings')}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 ${
-            section === 'settings' ? 'bg-white text-[#111827] shadow-sm' : 'text-[#5B6472]'
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            section === 'settings' ? 'bg-white text-[#0B1220] shadow-xs' : 'text-[#525E70] hover:text-[#0B1220]'
           }`}
         >
           <Settings className="w-3.5 h-3.5" />
@@ -530,17 +530,17 @@ export function AdminView({
 
       {/* PAYMENTS QUEUE */}
       {section === 'requests' && (
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-4">
+        <div className="surface-card p-5 space-y-4">
           <div className="flex flex-wrap items-center gap-1.5">
             {(['pending', 'approved', 'rejected', 'all'] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold capitalize transition-colors cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-[#111827] text-white'
-                    : 'bg-[#F3F4F6] text-[#5B6472] hover:text-[#111827]'
+                    ? 'bg-[#0B1220] text-white'
+                    : 'bg-[#F3F5F8] text-[#525E70] hover:text-[#0B1220]'
                 }`}
               >
                 {st}
@@ -549,11 +549,11 @@ export function AdminView({
           </div>
 
           {filteredRequests.length === 0 ? (
-            <p className="text-sm text-[#64748B] py-8 text-center">
+            <p className="text-sm text-[#525E70] py-8 text-center">
               No {statusFilter === 'all' ? '' : statusFilter} payment requests.
             </p>
           ) : (
-            <div className="divide-y divide-[#F1F5F9]">
+            <div className="divide-y divide-[#EEF1F6]">
               {filteredRequests.map((req) => (
                 <div
                   key={req.id}
@@ -561,23 +561,23 @@ export function AdminView({
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display text-sm font-semibold text-[#111827]">
+                      <span className="font-display text-sm font-bold text-[#0B1220]">
                         {req.userName}
                       </span>
-                      <span className="text-xs text-[#64748B]">@{req.userHandle}</span>
-                      <span className="text-xs font-medium text-[#2563EB]">
+                      <span className="text-xs text-[#838FA1]">@{req.userHandle}</span>
+                      <span className="text-xs font-semibold text-[#2563EB]">
                         {PLAN_LABELS[req.plan]}
                       </span>
-                      <span className="text-xs font-bold text-[#111827] tabular-nums">
+                      <span className="text-xs font-bold text-[#0B1220] tabular-nums">
                         Rs. {req.amountRs}
                       </span>
                     </div>
-                    <p className="text-xs text-[#374151] tabular-nums">
-                      TID: <span className="font-semibold">{req.tid}</span> · Sender:{' '}
+                    <p className="text-xs text-[#525E70] tabular-nums">
+                      TID: <span className="font-semibold text-[#0B1220]">{req.tid}</span> · Sender:{' '}
                       {req.senderNumber} · {formatRelativeTime(req.createdAt)}
                     </p>
                     {req.targetPostId && (
-                      <p className="text-xs text-[#64748B] truncate max-w-lg">
+                      <p className="text-xs text-[#838FA1] truncate max-w-lg">
                         Post: {req.targetPostText || req.targetPostId}
                       </p>
                     )}
@@ -591,7 +591,7 @@ export function AdminView({
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                      className="p-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors"
                       title="Message sender on WhatsApp"
                     >
                       <MessageCircle className="w-4 h-4" />
@@ -602,7 +602,7 @@ export function AdminView({
                           type="button"
                           disabled={busyId === req.id}
                           onClick={() => handleApprove(req)}
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50 cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Approve
@@ -611,7 +611,7 @@ export function AdminView({
                           type="button"
                           disabled={busyId === req.id}
                           onClick={() => handleReject(req)}
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100 disabled:opacity-50 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100 transition-colors disabled:opacity-50 cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                           Reject
@@ -619,7 +619,7 @@ export function AdminView({
                       </>
                     ) : (
                       <span
-                        className={`text-xs font-semibold capitalize px-2.5 py-1.5 rounded-lg ${
+                        className={`text-xs font-semibold capitalize px-3 py-1.5 rounded-xl ${
                           req.status === 'approved'
                             ? 'bg-emerald-50 text-emerald-700'
                             : 'bg-rose-50 text-rose-600'
@@ -638,22 +638,22 @@ export function AdminView({
 
       {/* POSTS MODERATION TAB */}
       {section === 'posts' && (
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-4">
+        <div className="surface-card p-5 space-y-4">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#838FA1] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search posts by creator, @handle, text, or platform..."
-              className="w-full h-10 pl-10 pr-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+              className="input-pro w-full h-10 pl-10 pr-3.5 text-sm"
             />
           </div>
 
           {filteredPosts.length === 0 ? (
-            <p className="text-sm text-[#64748B] py-8 text-center">No matching posts found.</p>
+            <p className="text-sm text-[#525E70] py-8 text-center">No matching posts found.</p>
           ) : (
-            <div className="divide-y divide-[#F1F5F9]">
+            <div className="divide-y divide-[#EEF1F6]">
               {filteredPosts.map((post) => {
                 const featured = isPostCurrentlyFeatured(post);
                 return (
@@ -665,18 +665,18 @@ export function AdminView({
                       <Avatar src={post.authorPhoto} name={post.authorName} size="sm" />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                          <span className="font-semibold text-[#111827]">{post.authorName}</span>
-                          <span className="text-[#64748B]">@{post.authorHandle}</span>
-                          <span className="text-[#94A3B8]">·</span>
-                          <span className="text-[#64748B]">
+                          <span className="font-semibold text-[#0B1220]">{post.authorName}</span>
+                          <span className="text-[#838FA1]">@{post.authorHandle}</span>
+                          <span className="text-[#838FA1]">·</span>
+                          <span className="text-[#525E70]">
                             {post.platform !== 'none'
                               ? platformLabel(post.platform)
                               : post.postType === 'poster'
                                 ? 'Poster'
                                 : 'Text'}
                           </span>
-                          <span className="text-[#94A3B8]">·</span>
-                          <span className="text-[#64748B]">{formatRelativeTime(post.createdAt)}</span>
+                          <span className="text-[#838FA1]">·</span>
+                          <span className="text-[#838FA1]">{formatRelativeTime(post.createdAt)}</span>
                           {featured && (
                             <span className="inline-flex items-center gap-1 text-amber-700 font-semibold">
                               <Megaphone className="w-3 h-3" />
@@ -684,10 +684,10 @@ export function AdminView({
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-[#1F2937] mt-0.5 line-clamp-2 break-words">
+                        <p className="text-sm text-[#0B1220] mt-0.5 line-clamp-2 break-words">
                           {post.text || post.videoUrl || 'Media poster'}
                         </p>
-                        <p className="text-[11px] text-[#64748B] mt-0.5 tabular-nums">
+                        <p className="text-[11px] text-[#838FA1] mt-0.5 tabular-nums">
                           {formatCompactCount(post.viewsCount ?? 0)} views ·{' '}
                           {formatCompactCount(post.likesCount)} likes ·{' '}
                           {formatCompactCount(post.commentsCount)} comments ·{' '}
@@ -701,10 +701,10 @@ export function AdminView({
                         type="button"
                         disabled={busyId === post.id}
                         onClick={() => handleToggleFeatured(post)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer disabled:opacity-50 ${
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 ${
                           featured
                             ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
-                            : 'bg-[#F3F4F6] text-[#374151] hover:bg-slate-200'
+                            : 'bg-[#F3F5F8] text-[#0B1220] hover:bg-[#E5E9F0]'
                         }`}
                       >
                         <Megaphone className="w-3.5 h-3.5" />
@@ -712,20 +712,20 @@ export function AdminView({
                       </button>
 
                       {confirmDeletePostId === post.id ? (
-                        <div className="flex items-center gap-1 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1">
+                        <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-1">
                           <span className="text-[11px] font-medium text-rose-700">Delete?</span>
                           <button
                             type="button"
                             disabled={busyId === post.id}
                             onClick={() => handleDeletePost(post.id)}
-                            className="px-1.5 py-0.5 text-[11px] font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded cursor-pointer disabled:opacity-50"
+                            className="px-2 py-0.5 text-[11px] font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer disabled:opacity-50"
                           >
                             Yes
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeletePostId(null)}
-                            className="px-1 text-[11px] text-[#5B6472] hover:text-[#111827] cursor-pointer"
+                            className="px-1 text-[11px] font-medium text-[#525E70] hover:text-[#0B1220] cursor-pointer"
                           >
                             No
                           </button>
@@ -735,7 +735,7 @@ export function AdminView({
                           type="button"
                           onClick={() => setConfirmDeletePostId(post.id)}
                           aria-label="Delete post"
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium hover:bg-rose-100 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100 transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           Delete
@@ -752,31 +752,31 @@ export function AdminView({
 
       {/* ACCOUNTS DIRECTORY TAB */}
       {section === 'accounts' && (
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6472]">
+        <div className="surface-card p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#525E70]">
             <span>
-              Total registered accounts: <strong className="text-[#111827] tabular-nums">{displayedAccountsCount}</strong>
+              Total registered accounts: <strong className="text-[#0B1220] tabular-nums">{displayedAccountsCount}</strong>
             </span>
             <span className="tabular-nums">
-              New today: <strong className="text-[#111827]">{signupsToday} / {appSettings.maxDailySignups}</strong>
+              New today: <strong className="text-[#0B1220]">{signupsToday} / {appSettings.maxDailySignups}</strong>
             </span>
           </div>
 
           <div className="relative">
-            <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#838FA1] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search accounts by name or @handle..."
-              className="w-full h-10 pl-10 pr-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+              className="input-pro w-full h-10 pl-10 pr-3.5 text-sm"
             />
           </div>
 
           {filteredProfiles.length === 0 ? (
-            <p className="text-sm text-[#64748B] py-8 text-center">No accounts found.</p>
+            <p className="text-sm text-[#525E70] py-8 text-center">No accounts found.</p>
           ) : (
-            <div className="divide-y divide-[#F1F5F9]">
+            <div className="divide-y divide-[#EEF1F6]">
               {filteredProfiles.map((user) => {
                 const ent = entitlementMap.get(user.uid);
                 const userPro = isProActive(ent);
@@ -793,11 +793,11 @@ export function AdminView({
                     >
                       <Avatar src={user.photoURL} name={user.displayName} size="sm" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#111827] group-hover:text-[#2563EB] inline-flex items-center gap-1">
+                        <p className="text-sm font-semibold text-[#0B1220] group-hover:text-[#2563EB] transition-colors inline-flex items-center gap-1">
                           <span className="truncate">{user.displayName}</span>
                           {userPro && <BadgeCheck className="w-4 h-4 text-[#2563EB] shrink-0" />}
                         </p>
-                        <p className="text-[#64748B] tabular-nums">
+                        <p className="text-[#838FA1] tabular-nums">
                           @{user.handle} · {userPostCount} {userPostCount === 1 ? 'post' : 'posts'}
                         </p>
                       </div>
@@ -809,7 +809,7 @@ export function AdminView({
                           type="button"
                           disabled={busyId === user.uid}
                           onClick={() => handleRevokePro(user.uid, `@${user.handle}`)}
-                          className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-medium hover:bg-rose-100 cursor-pointer disabled:opacity-50"
+                          className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-semibold hover:bg-rose-100 transition-colors cursor-pointer disabled:opacity-50"
                         >
                           Revoke Pro
                         </button>
@@ -818,7 +818,7 @@ export function AdminView({
                           type="button"
                           disabled={busyId === user.uid}
                           onClick={() => handleGrantPro(user.uid, user.handle)}
-                          className="px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] border border-blue-200 font-medium hover:bg-blue-100 cursor-pointer disabled:opacity-50"
+                          className="px-3 py-1.5 rounded-xl bg-[#EEF4FF] text-[#2563EB] border border-[#2563EB]/20 font-semibold hover:bg-[#E0ECFF] transition-colors cursor-pointer disabled:opacity-50"
                         >
                           Give Pro {appSettings.proDays}d
                         </button>
@@ -834,16 +834,16 @@ export function AdminView({
 
       {/* ACTIVE PRO TAB */}
       {section === 'pro' && (
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-3">
-          <h3 className="font-display text-sm font-semibold text-[#111827]">
+        <div className="surface-card p-5 space-y-3">
+          <h3 className="font-display text-sm font-bold tracking-[-0.01em] text-[#0B1220]">
             Verified Creator Pro Members
           </h3>
           {activeProList.length === 0 ? (
-            <p className="text-sm text-[#64748B] py-6 text-center">
+            <p className="text-sm text-[#525E70] py-6 text-center">
               No active Creator Pro members yet.
             </p>
           ) : (
-            <div className="divide-y divide-[#F1F5F9]">
+            <div className="divide-y divide-[#EEF1F6]">
               {activeProList.map((ent) => {
                 const prof = profileMap.get(ent.uid);
                 return (
@@ -853,10 +853,10 @@ export function AdminView({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <BadgeCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
-                      <span className="font-medium text-[#111827] truncate">
+                      <span className="font-semibold text-[#0B1220] truncate">
                         {prof ? `${prof.displayName} (@${prof.handle})` : ent.uid}
                       </span>
-                      <span className="text-[#64748B] shrink-0">
+                      <span className="text-[#838FA1] shrink-0">
                         until {new Date(ent.proUntilMs).toLocaleDateString()}
                       </span>
                     </div>
@@ -864,7 +864,7 @@ export function AdminView({
                       type="button"
                       disabled={busyId === ent.uid}
                       onClick={() => handleRevokePro(ent.uid, prof ? `@${prof.handle}` : undefined)}
-                      className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-medium hover:bg-rose-100 cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-semibold hover:bg-rose-100 transition-colors cursor-pointer disabled:opacity-50"
                     >
                       Revoke Pro
                     </button>
@@ -880,14 +880,14 @@ export function AdminView({
       {section === 'settings' && (
         <form
           onSubmit={handleSaveSettings}
-          className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-5"
+          className="surface-card p-5 space-y-5"
         >
-          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#F1F5F9]">
+          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#EEF1F6]">
             <div>
-              <h3 className="font-display text-sm font-semibold text-[#111827]">
+              <h3 className="font-display text-sm font-bold text-[#0B1220]">
                 Paid Login Mode (Rs. {loginFeeRs})
               </h3>
-              <p className="text-xs text-[#5B6472] mt-0.5">
+              <p className="text-xs text-[#525E70] mt-0.5 leading-relaxed">
                 Turn ON when you want new users to pay via JazzCash and wait for your approval before entering.
               </p>
             </div>
@@ -901,7 +901,7 @@ export function AdminView({
               aria-label="Toggle Paid Login Mode"
             >
               <span
-                className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                   paidLoginEnabled ? 'translate-x-6' : 'translate-x-1'
                 }`}
               />
@@ -910,7 +910,7 @@ export function AdminView({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 Paid Login Fee (Rs.)
               </label>
               <input
@@ -919,11 +919,11 @@ export function AdminView({
                 max={10000}
                 value={loginFeeRs}
                 onChange={(e) => setLoginFeeRs(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 Creator Pro Fee (Rs.)
               </label>
               <input
@@ -932,11 +932,11 @@ export function AdminView({
                 max={50000}
                 value={proFeeRs}
                 onChange={(e) => setProFeeRs(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 Featured Post Fee (Rs.)
               </label>
               <input
@@ -945,14 +945,14 @@ export function AdminView({
                 max={50000}
                 value={featuredFeeRs}
                 onChange={(e) => setFeaturedFeeRs(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 Pro Duration (Days)
               </label>
               <input
@@ -961,11 +961,11 @@ export function AdminView({
                 max={365}
                 value={proDays}
                 onChange={(e) => setProDays(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 Featured Duration (Days)
               </label>
               <input
@@ -974,11 +974,11 @@ export function AdminView({
                 max={30}
                 value={featuredDays}
                 onChange={(e) => setFeaturedDays(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 Daily Signup Cap
               </label>
               <input
@@ -987,52 +987,52 @@ export function AdminView({
                 max={500}
                 value={maxDailySignups}
                 onChange={(e) => setMaxDailySignups(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 JazzCash Number
               </label>
               <input
                 type="text"
                 value={jazzCashNumber}
                 onChange={(e) => setJazzCashNumber(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 JazzCash Account Name
               </label>
               <input
                 type="text"
                 value={jazzCashName}
                 onChange={(e) => setJazzCashName(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm"
               />
             </div>
             <div>
-              <label className="block font-medium text-[#5B6472] mb-1">
+              <label className="block font-semibold text-[#525E70] mb-1.5">
                 WhatsApp Support Number
               </label>
               <input
                 type="text"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm"
+                className="input-pro w-full h-10 px-3 text-sm tabular-nums"
               />
             </div>
           </div>
 
-          <div className="flex justify-end pt-2 border-t border-[#F1F5F9]">
+          <div className="flex justify-end pt-3 border-t border-[#EEF1F6]">
             <button
               type="submit"
               disabled={savingSettings}
-              className="px-5 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+              className="btn-primary px-5 py-2.5 text-sm disabled:opacity-50 cursor-pointer"
             >
               {savingSettings ? 'Saving...' : 'Save Settings'}
             </button>

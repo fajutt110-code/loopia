@@ -16,12 +16,12 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 };
 
 const BG_PALETTES = [
-  'bg-blue-600 text-white',
-  'bg-slate-800 text-white',
-  'bg-emerald-700 text-white',
-  'bg-amber-700 text-white',
-  'bg-rose-700 text-white',
-  'bg-indigo-700 text-white',
+  'bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white',
+  'bg-gradient-to-br from-[#1E293B] to-[#0B1220] text-white',
+  'bg-gradient-to-br from-[#059669] to-[#047857] text-white',
+  'bg-gradient-to-br from-[#D97706] to-[#B45309] text-white',
+  'bg-gradient-to-br from-[#E11D48] to-[#BE123C] text-white',
+  'bg-gradient-to-br from-[#4F46E5] to-[#3730A3] text-white',
 ];
 
 function pickColor(name: string): string {
@@ -50,7 +50,7 @@ export function Avatar({ src, name, size = 'md', className = '' }: AvatarProps) 
         alt={name}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`${SIZE_CLASSES[size]} rounded-full object-cover shrink-0 bg-slate-200 ${className}`}
+        className={`${SIZE_CLASSES[size]} rounded-full object-cover shrink-0 bg-slate-200 ring-1 ring-inset ring-black/8 ${className}`}
       />
     );
   }
@@ -58,7 +58,7 @@ export function Avatar({ src, name, size = 'md', className = '' }: AvatarProps) 
   return (
     <div
       aria-label={name}
-      className={`${SIZE_CLASSES[size]} ${pickColor(name)} rounded-full flex items-center justify-center font-display font-semibold shrink-0 select-none ${className}`}
+      className={`${SIZE_CLASSES[size]} ${pickColor(name)} rounded-full flex items-center justify-center font-display font-semibold shrink-0 select-none ring-1 ring-inset ring-white/15 ${className}`}
     >
       {getInitials(name)}
     </div>

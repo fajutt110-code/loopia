@@ -101,13 +101,13 @@ export function CreatorDashboard({
     mode === 'page' ? effectiveLimits.maxDailyPagePosts : effectiveLimits.maxDailyProfilePosts;
 
   return (
-    <section className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-5">
+    <section className="surface-card p-5 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-base font-semibold text-[#111827]">
+          <h3 className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220]">
             {title}
           </h3>
-          <p className="text-xs text-[#5B6472] mt-0.5">
+          <p className="text-xs text-[#525E70] mt-0.5">
             {subtitle || `Insights across ${posts.length} published ${posts.length === 1 ? 'post' : 'posts'}`}
           </p>
         </div>
@@ -116,7 +116,7 @@ export function CreatorDashboard({
           <button
             type="button"
             onClick={onOpenRules}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F8FA] border border-[#E8EBF0] text-xs font-medium text-[#374151] hover:bg-[#EEF1F5] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F6F8FB] border border-[#E5E9F0] text-xs font-semibold text-[#0B1220] hover:bg-[#EEF1F6] transition-colors cursor-pointer"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
             Posting Rules
@@ -131,13 +131,13 @@ export function CreatorDashboard({
           return (
             <div
               key={m.label}
-              className="rounded-xl bg-[#F7F8FA] px-3.5 py-3 flex flex-col justify-between gap-1.5"
+              className="rounded-xl bg-[#F6F8FB] px-3.5 py-3 flex flex-col justify-between gap-2"
             >
-              <div className="flex items-center justify-between text-[#64748B]">
+              <div className="flex items-center justify-between gap-1 text-[#525E70]">
                 <span className="text-[11px] font-medium truncate">{m.label}</span>
-                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <Icon className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
               </div>
-              <p className="font-display text-xl font-bold text-[#111827] tabular-nums">
+              <p className="font-display text-xl font-bold tracking-[-0.02em] text-[#0B1220] tabular-nums">
                 {m.value}
               </p>
             </div>
@@ -146,15 +146,15 @@ export function CreatorDashboard({
       </div>
 
       {/* Fair-Use Limit Bars */}
-      <div className="pt-4 border-t border-[#F1F5F9] space-y-3">
+      <div className="pt-4 border-t border-[#EEF1F6] space-y-3">
         <div className="flex items-center justify-between">
-          <h4 className="font-display text-xs font-semibold text-[#111827]">
+          <h4 className="font-display text-xs font-bold tracking-[-0.01em] text-[#0B1220]">
             Daily &amp; Account Limits
           </h4>
-          <span className="text-[11px] text-[#64748B]">Resets daily (UTC)</span>
+          <span className="text-[11px] text-[#838FA1]">Resets daily (UTC)</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
           <QuotaBar
             label={mode === 'page' ? 'Page posts today' : 'Profile posts today'}
             used={todayPostCount}
@@ -192,11 +192,11 @@ export function CreatorDashboard({
 
       {/* Top Posts */}
       {stats.topPosts.length > 0 && (
-        <div className="pt-4 border-t border-[#F1F5F9] space-y-2.5">
-          <h4 className="font-display text-xs font-semibold text-[#111827]">
+        <div className="pt-4 border-t border-[#EEF1F6] space-y-2.5">
+          <h4 className="font-display text-xs font-bold tracking-[-0.01em] text-[#0B1220]">
             Top Performing Posts
           </h4>
-          <div className="divide-y divide-[#F1F5F9]">
+          <div className="divide-y divide-[#EEF1F6]">
             {stats.topPosts.map((post) => {
               const engaged = post.likesCount + post.commentsCount + (post.sharesCount ?? 0);
               return (
@@ -205,10 +205,10 @@ export function CreatorDashboard({
                   className="py-2.5 flex items-center justify-between gap-4 text-xs"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#111827] truncate">
+                    <p className="text-sm font-semibold text-[#0B1220] truncate">
                       {post.text || `${platformLabel(post.platform) || 'Poster'} post`}
                     </p>
-                    <p className="text-[#64748B] mt-0.5">
+                    <p className="text-[#838FA1] mt-0.5">
                       {post.platform !== 'none'
                         ? platformLabel(post.platform)
                         : post.postType === 'poster'
@@ -216,7 +216,7 @@ export function CreatorDashboard({
                           : 'Text post'}
                     </p>
                   </div>
-                  <div className="flex items-center gap-4 shrink-0 text-[#5B6472] tabular-nums">
+                  <div className="flex items-center gap-4 shrink-0 text-[#525E70] tabular-nums font-medium">
                     <span>{formatCompactCount(post.viewsCount ?? 0)} views</span>
                     <span>{formatCompactCount(post.likesCount)} likes</span>
                     <span className="hidden sm:inline">{formatCompactCount(engaged)} engaged</span>
@@ -249,16 +249,16 @@ function QuotaBar({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[#5B6472] truncate">{label}</span>
+        <span className="text-[#525E70] truncate">{label}</span>
         <span
           className={`font-semibold tabular-nums whitespace-nowrap ${
-            atLimit ? 'text-rose-600' : 'text-[#111827]'
+            atLimit ? 'text-rose-600' : 'text-[#0B1220]'
           }`}
         >
           {suffix ? `${used}${suffix}` : `${used} / ${max}`}
         </span>
       </div>
-      <div className="h-1.5 w-full rounded-full bg-[#EAECEF] overflow-hidden">
+      <div className="h-1.5 w-full rounded-full bg-[#E8ECF2] overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-300 ${
             atLimit ? 'bg-rose-500' : 'bg-[#2563EB]'

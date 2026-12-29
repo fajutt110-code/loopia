@@ -231,14 +231,14 @@ export function PagesView({
             setConfirmDeletePage(false);
             onSelectPage(null);
           }}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5B6472] hover:text-[#111827] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#525E70] hover:text-[#0B1220] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           All Pages
         </button>
 
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] overflow-hidden">
-          <div className="relative h-44 sm:h-52 bg-slate-200">
+        <div className="surface-card overflow-hidden">
+          <div className="relative h-44 sm:h-56 bg-[#0B1220]">
             {activePage.coverUrl && (
               <img
                 src={sanitizeOptionalMediaUrl(activePage.coverUrl)}
@@ -247,13 +247,13 @@ export function PagesView({
                 className="w-full h-full object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-[#070B14]/25 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 text-white">
-              <p className="text-xs text-white/85 mb-1">
+              <p className="text-xs font-medium text-white/85 mb-1">
                 @{activePage.handle} · {activePage.category} ·{' '}
                 <span className="tabular-nums">{activePage.followersCount}</span> followers
               </p>
-              <h2 className="font-display text-2xl font-bold leading-tight">
+              <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.02em] leading-tight">
                 {activePage.name}
               </h2>
             </div>
@@ -261,7 +261,7 @@ export function PagesView({
 
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-2 max-w-xl">
-              <p className="text-sm text-[#5B6472] leading-relaxed">
+              <p className="text-sm text-[#525E70] leading-relaxed">
                 {activePage.description || 'Public creator page.'}
               </p>
               {safeLink && (
@@ -269,7 +269,7 @@ export function PagesView({
                   href={safeLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
                 >
                   {safeLink.replace(/^https:\/\//, '')}
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export function PagesView({
                 <button
                   type="button"
                   onClick={() => onOpenCreatePost(activePage)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-medium hover:bg-blue-700 cursor-pointer whitespace-nowrap"
+                  className="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="w-4 h-4" />
                   Publish to Page
@@ -292,10 +292,10 @@ export function PagesView({
                   type="button"
                   disabled={busyId === activePage.id}
                   onClick={() => handleToggleFollow(activePage)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isFollowed
-                      ? 'bg-[#F3F4F6] text-[#111827] hover:bg-slate-200'
-                      : 'bg-[#111827] text-white hover:bg-slate-800'
+                      ? 'bg-[#EEF4FF] text-[#2563EB] hover:bg-[#E0ECFF]'
+                      : 'btn-ink'
                   }`}
                 >
                   {isFollowed ? 'Following' : 'Follow Page'}
@@ -303,13 +303,13 @@ export function PagesView({
               )}
               {(isOwner || isAdmin) &&
                 (confirmDeletePage ? (
-                  <div className="flex items-center gap-1 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-2">
+                  <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-2">
                     <span className="text-xs font-medium text-rose-700">Delete?</span>
                     <button
                       type="button"
                       disabled={deletingPage}
                       onClick={() => handleDeletePage(activePage)}
-                      className="px-2 py-0.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded cursor-pointer disabled:opacity-50"
+                      className="px-2 py-0.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer disabled:opacity-50"
                     >
                       {deletingPage ? '...' : 'Yes'}
                     </button>
@@ -317,7 +317,7 @@ export function PagesView({
                       type="button"
                       disabled={deletingPage}
                       onClick={() => setConfirmDeletePage(false)}
-                      className="px-1.5 py-0.5 text-xs font-medium text-[#5B6472] hover:text-[#111827] cursor-pointer"
+                      className="px-1.5 py-0.5 text-xs font-medium text-[#525E70] hover:text-[#0B1220] cursor-pointer"
                     >
                       No
                     </button>
@@ -328,7 +328,7 @@ export function PagesView({
                     onClick={() => setConfirmDeletePage(true)}
                     aria-label="Delete page"
                     title="Delete page"
-                    className="p-2.5 rounded-xl text-[#94A3B8] hover:text-rose-600 hover:bg-rose-50 border border-[#E8EBF0] transition-colors cursor-pointer"
+                    className="p-2.5 rounded-xl text-[#838FA1] hover:text-rose-600 hover:bg-rose-50 border border-[#E5E9F0] transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -351,8 +351,8 @@ export function PagesView({
 
         <div className="space-y-4">
           {pagePosts.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#E8EBF0] p-8 text-center">
-              <p className="text-sm text-[#5B6472]">
+            <div className="surface-card p-8 text-center">
+              <p className="text-sm text-[#525E70]">
                 {isOwner
                   ? 'No posts published on this page yet.'
                   : 'This page has not posted updates yet.'}
@@ -383,8 +383,8 @@ export function PagesView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#111827]">Pages</h2>
-          <p className="text-sm text-[#5B6472] mt-0.5 tabular-nums">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0B1220]">Pages</h2>
+          <p className="text-sm text-[#525E70] mt-0.5 tabular-nums">
             {ownedByMeCount} / {effectiveLimits.maxPagesPerProfile} page(s) created · Max {effectiveLimits.maxDailyPagePosts} posts/day per page
           </p>
         </div>
@@ -393,7 +393,7 @@ export function PagesView({
           onClick={() => setModalOpen(true)}
           disabled={!canCreatePage}
           title={canCreatePage ? 'Create a creator page' : `Limit reached: ${effectiveLimits.maxPagesPerProfile} page(s) on your plan`}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-medium hover:bg-blue-700 disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
+          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           {canCreatePage ? 'New Page' : `Page Limit (${ownedByMeCount}/${effectiveLimits.maxPagesPerProfile})`}
@@ -401,18 +401,20 @@ export function PagesView({
       </div>
 
       {pages.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] p-10 text-center">
-          <Flag className="w-8 h-8 text-[#94A3B8] mx-auto mb-3" />
-          <h3 className="font-display text-base font-semibold text-[#111827]">
+        <div className="surface-card p-10 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#EEF4FF] text-[#2563EB] flex items-center justify-center mx-auto mb-3.5">
+            <Flag className="w-6 h-6" />
+          </div>
+          <h3 className="font-display text-base font-semibold text-[#0B1220]">
             No pages yet
           </h3>
-          <p className="text-sm text-[#5B6472] mt-1 mb-5">
+          <p className="text-sm text-[#525E70] mt-1 mb-5 max-w-xs mx-auto">
             Create a page for your channel, business, or brand and gain followers.
           </p>
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="px-5 py-2.5 rounded-xl bg-[#111827] text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
+            className="btn-ink px-5 py-2.5 text-sm cursor-pointer"
           >
             Create First Page
           </button>
@@ -425,48 +427,48 @@ export function PagesView({
             return (
               <div
                 key={page.id}
-                className="bg-white rounded-2xl border border-[#E8EBF0] overflow-hidden flex flex-col"
+                className="surface-card-interactive overflow-hidden flex flex-col"
               >
                 <button
                   type="button"
                   onClick={() => onSelectPage(page.id)}
-                  className="relative h-36 bg-slate-200 text-left cursor-pointer group"
+                  className="relative h-36 bg-[#0B1220] text-left cursor-pointer group overflow-hidden"
                 >
                   {page.coverUrl && (
                     <img
                       src={sanitizeOptionalMediaUrl(page.coverUrl)}
                       alt={page.name}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/65 via-transparent to-transparent" />
                 </button>
                 <div className="p-4 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <p className="text-xs text-[#5B6472]">
+                    <p className="text-xs font-medium text-[#525E70]">
                       @{page.handle} · {page.category} ·{' '}
                       <span className="tabular-nums">{page.followersCount}</span> followers
                     </p>
                     <button
                       type="button"
                       onClick={() => onSelectPage(page.id)}
-                      className="font-display text-base font-semibold text-[#111827] hover:text-[#2563EB] mt-1 text-left cursor-pointer"
+                      className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220] hover:text-[#2563EB] transition-colors mt-1 text-left cursor-pointer"
                     >
                       {page.name}
                     </button>
                     {page.description && (
-                      <p className="text-sm text-[#5B6472] mt-1 line-clamp-2">
+                      <p className="text-sm text-[#525E70] mt-1 line-clamp-2 leading-relaxed">
                         {page.description}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 pt-3 border-t border-[#F1F5F9]">
+                  <div className="flex items-center gap-2 pt-3 border-t border-[#EEF1F6]">
                     <button
                       type="button"
                       onClick={() => onSelectPage(page.id)}
-                      className="flex-1 py-2 rounded-xl bg-[#F3F4F6] text-sm font-medium text-[#111827] hover:bg-slate-200 transition-colors cursor-pointer"
+                      className="flex-1 py-2 rounded-xl bg-[#F3F5F8] text-sm font-semibold text-[#0B1220] hover:bg-[#E5E9F0] transition-colors cursor-pointer"
                     >
                       View Page
                     </button>
@@ -475,10 +477,10 @@ export function PagesView({
                         type="button"
                         disabled={busyId === page.id}
                         onClick={() => handleToggleFollow(page)}
-                        className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                        className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                           isFollowed
-                            ? 'bg-blue-50 text-[#2563EB]'
-                            : 'bg-[#111827] text-white hover:bg-slate-800'
+                            ? 'bg-[#EEF4FF] text-[#2563EB] hover:bg-[#E0ECFF]'
+                            : 'btn-ink'
                         }`}
                       >
                         {isFollowed ? 'Following' : 'Follow'}
@@ -495,19 +497,20 @@ export function PagesView({
       {/* Create Page Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1220]/55 backdrop-blur-sm p-0 sm:p-4 fade-in-soft"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E8EBF0] max-h-[92vh] flex flex-col overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8EBF0]">
-              <h3 className="font-display text-lg font-semibold text-[#111827]">
+          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E9F0] max-h-[92vh] flex flex-col overflow-hidden shadow-2xl sheet-enter">
+            <div className="w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5 sm:hidden" />
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#EEF1F6]">
+              <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#0B1220]">
                 Create Page
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-2 rounded-lg text-[#64748B] hover:bg-[#F3F4F6] cursor-pointer"
+                className="p-2 rounded-xl text-[#838FA1] hover:text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -515,7 +518,7 @@ export function PagesView({
 
             <form onSubmit={handleCreatePage} className="overflow-y-auto p-5 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Page name
                 </label>
                 <input
@@ -524,13 +527,13 @@ export function PagesView({
                   onChange={(e) => setName(e.target.value)}
                   maxLength={60}
                   placeholder="e.g., Bilal Vlogs Official"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-11 px-3.5 text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                     Handle
                   </label>
                   <input
@@ -539,17 +542,17 @@ export function PagesView({
                     onChange={(e) => setHandle(e.target.value)}
                     maxLength={30}
                     placeholder="bilalvlogs"
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                    className="input-pro w-full h-11 px-3.5 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                     Category
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as PageCategory)}
-                    className="w-full h-11 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="input-pro w-full h-11 px-3 text-sm"
                   >
                     {PAGE_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -561,7 +564,7 @@ export function PagesView({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   External channel URL (optional)
                 </label>
                 <input
@@ -571,12 +574,12 @@ export function PagesView({
                   onChange={(e) => setExternalUrl(e.target.value)}
                   maxLength={300}
                   placeholder="youtube.com/@yourchannel"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-11 px-3.5 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Bio / description
                 </label>
                 <textarea
@@ -585,12 +588,12 @@ export function PagesView({
                   rows={3}
                   maxLength={300}
                   placeholder="Tell followers what your page shares."
-                  className="w-full p-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white resize-none"
+                  className="input-pro w-full p-3.5 text-sm resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Cover image
                 </label>
                 <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -599,8 +602,8 @@ export function PagesView({
                       key={preset.url}
                       type="button"
                       onClick={() => setCoverUrl(preset.url)}
-                      className={`shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 cursor-pointer ${
-                        coverUrl === preset.url ? 'border-[#2563EB]' : 'border-transparent'
+                      className={`shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                        coverUrl === preset.url ? 'border-[#2563EB] scale-[1.03]' : 'border-transparent opacity-80 hover:opacity-100'
                       }`}
                     >
                       <img src={preset.url} alt={preset.label} className="w-full h-full object-cover" />
@@ -609,20 +612,20 @@ export function PagesView({
                 </div>
               </div>
 
-              {formError && <p className="text-xs text-rose-600">{formError}</p>}
+              {formError && <p className="text-xs font-medium text-rose-600">{formError}</p>}
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#EEF1F6]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#5B6472] hover:bg-[#F3F4F6] cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#525E70] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+                  className="btn-primary px-5 py-2.5 text-sm disabled:opacity-50 cursor-pointer"
                 >
                   {creating ? 'Creating...' : 'Create Page'}
                 </button>

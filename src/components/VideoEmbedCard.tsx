@@ -183,7 +183,7 @@ export function VideoEmbedCard({
     return (
       <div
         className={`w-full overflow-hidden rounded-xl border ${
-          dark ? 'border-slate-700 bg-black' : 'border-[#E8EBF0] bg-black'
+          dark ? 'border-white/10 bg-black' : 'border-[#E5E9F0] bg-black shadow-xs'
         }`}
       >
         <div
@@ -209,23 +209,23 @@ export function VideoEmbedCard({
         <div
           className={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs ${
             dark
-              ? 'bg-slate-900 text-slate-300'
-              : 'bg-[#F8FAFC] text-[#5B6472] border-t border-[#E8EBF0]'
+              ? 'bg-[#0F131B] text-slate-300 border-t border-white/8'
+              : 'bg-[#F8FAFC] text-[#525E70] border-t border-[#E5E9F0]'
           }`}
         >
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="shrink-0 font-medium">{label}</span>
+            <span className={`shrink-0 font-semibold ${dark ? 'text-white' : 'text-[#0B1220]'}`}>{label}</span>
             {creatorLabel && creatorProfileUrl ? (
               <a
                 href={creatorProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-0.5 font-semibold truncate hover:underline ${
+                className={`inline-flex items-center gap-1 font-semibold truncate hover:underline ${
                   dark ? 'text-blue-400' : 'text-[#2563EB]'
                 }`}
                 title={`Open ${creatorLabel} on ${label}`}
               >
-                <span>·</span>
+                <span className={dark ? 'text-slate-500' : 'text-[#94A3B8]'}>·</span>
                 <span className="truncate">{creatorLabel}</span>
               </a>
             ) : creatorLabel ? (
@@ -236,7 +236,7 @@ export function VideoEmbedCard({
             href={creatorProfileUrl || safeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0 hover:underline ${
+            className={`inline-flex items-center gap-1 font-semibold whitespace-nowrap shrink-0 hover:underline ${
               dark ? 'text-blue-400' : 'text-[#2563EB]'
             }`}
           >
@@ -250,15 +250,15 @@ export function VideoEmbedCard({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-xl border ${
-        dark ? 'border-slate-700' : 'border-[#E8EBF0]'
+      className={`group relative w-full overflow-hidden rounded-xl border ${
+        dark ? 'border-white/10' : 'border-[#E5E9F0] shadow-xs'
       }`}
     >
       <div
         className={`relative w-full ${
           activePlatform === 'youtube' && parsed.thumbnailUrl && !thumbFailed
-            ? 'aspect-video bg-slate-900'
-            : 'min-h-[210px] sm:min-h-[240px]'
+            ? 'aspect-video bg-[#0B1220]'
+            : 'min-h-[220px] sm:min-h-[250px]'
         } bg-gradient-to-br ${style.bg} flex flex-col justify-between p-5`}
       >
         {activePlatform === 'youtube' && parsed.thumbnailUrl && !thumbFailed && (
@@ -267,14 +267,14 @@ export function VideoEmbedCard({
             alt={`${label} video thumbnail`}
             referrerPolicy="no-referrer"
             onError={() => setThumbFailed(true)}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/88 via-[#070B14]/35 to-[#070B14]/25 pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/95 tracking-wide shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/95 tracking-wide shrink-0">
               <Video className={`w-3.5 h-3.5 ${style.accent}`} />
               {label}
             </span>
@@ -284,10 +284,11 @@ export function VideoEmbedCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm truncate transition-colors"
+                className="inline-flex items-center gap-0.5 text-xs font-semibold text-white/95 hover:text-white underline-offset-2 hover:underline truncate transition-colors"
                 title={`Open ${creatorLabel} on ${label}`}
               >
-                <AtSign className="w-3 h-3 shrink-0" />
+                <span className="text-white/55 mr-1">·</span>
+                <AtSign className="w-3 h-3 shrink-0 text-white/80" />
                 <span className="truncate">
                   {creatorLabel.replace(/^@+/, '')}
                 </span>
@@ -303,7 +304,7 @@ export function VideoEmbedCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open link on ${label}`}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors backdrop-blur-sm shrink-0"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/14 text-white hover:bg-white/24 transition-colors backdrop-blur-md shrink-0 ring-1 ring-inset ring-white/15"
           >
             <ArrowUpRight className="w-4 h-4" />
           </a>
@@ -315,7 +316,7 @@ export function VideoEmbedCard({
               <button
                 type="button"
                 onClick={() => setActivated(true)}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-[#111827] text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-[#0B1220] text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)]"
               >
                 <Play className="w-4 h-4 fill-current" />
                 Play {label} Video
@@ -324,7 +325,7 @@ export function VideoEmbedCard({
               <button
                 type="button"
                 disabled
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white/90 text-[#111827] text-sm font-semibold shadow-sm"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white/90 text-[#0B1220] text-sm font-semibold shadow-sm"
               >
                 <Loader2 className="w-4 h-4 animate-spin" />
                 Loading TikTok Player...
@@ -333,7 +334,7 @@ export function VideoEmbedCard({
               <button
                 type="button"
                 onClick={handlePlayTikTokShort}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-[#111827] text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-[#0B1220] text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)]"
               >
                 <Play className="w-4 h-4 fill-current" />
                 Play TikTok Video
@@ -343,14 +344,14 @@ export function VideoEmbedCard({
                 href={safeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-[#111827] text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all shadow-sm"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-[#0B1220] text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)]"
               >
                 Visit {creatorLabel || label}
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
           </div>
-          <p className="text-xs text-white/80 leading-snug max-w-md">
+          <p className="text-xs text-white/75 leading-snug max-w-md">
             {resolveFailed && needsTikTokResolve
               ? 'This short TikTok link opens on TikTok. Paste a full tiktok.com/@user/video/... link to play inside Loopia.'
               : style.hint}

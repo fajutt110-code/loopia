@@ -326,13 +326,13 @@ export function PostCard({
   return (
     <article
       ref={cardRef}
-      className={`bg-white rounded-2xl border p-4 sm:p-5 transition-colors ${
-        featured ? 'border-amber-300 ring-1 ring-amber-100' : 'border-[#E8EBF0]'
+      className={`p-4 sm:p-5 transition-colors ${
+        featured ? 'surface-card-featured' : 'surface-card'
       }`}
     >
       {featured && (
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-700 mb-3">
-          <Megaphone className="w-3.5 h-3.5 shrink-0" />
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.02em] text-amber-800 mb-3 pb-2.5 border-b border-amber-200/60">
+          <Megaphone className="w-3.5 h-3.5 text-amber-600 shrink-0" />
           <span>Featured Promotion</span>
         </div>
       )}
@@ -343,7 +343,7 @@ export function PostCard({
           <button
             type="button"
             onClick={() => onOpenAuthor?.(post.authorId)}
-            className="shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+            className="shrink-0 cursor-pointer rounded-full transition-transform active:scale-95"
           >
             <Avatar src={post.authorPhoto} name={post.authorName} size="md" />
           </button>
@@ -352,7 +352,7 @@ export function PostCard({
               <button
                 type="button"
                 onClick={() => onOpenAuthor?.(post.authorId)}
-                className="inline-flex items-center gap-1 font-display font-semibold text-sm text-[#111827] hover:text-[#2563EB] truncate cursor-pointer"
+                className="inline-flex items-center gap-1 font-display font-semibold text-[14.5px] tracking-[-0.01em] text-[#0B1220] hover:text-[#2563EB] truncate cursor-pointer transition-colors"
               >
                 <span className="truncate">{post.authorName}</span>
                 {isAuthorPro && (
@@ -365,9 +365,9 @@ export function PostCard({
                   onClick={() =>
                     onOpenSpace?.(post.spaceType as 'group' | 'page', post.spaceId)
                   }
-                  className="inline-flex items-center gap-1 text-xs text-[#2563EB] hover:underline cursor-pointer truncate"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline cursor-pointer truncate"
                 >
-                  <span className="text-[#94A3B8]">in</span>
+                  <span className="text-[#838FA1]">in</span>
                   {post.spaceType === 'group' ? (
                     <Users className="w-3 h-3 shrink-0" />
                   ) : (
@@ -377,20 +377,20 @@ export function PostCard({
                 </button>
               )}
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-[#5B6472] flex-wrap">
+            <div className="flex items-center gap-1.5 text-xs text-[#64748B] flex-wrap mt-0.5">
               <span>@{post.authorHandle}</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
               <span>{formatRelativeTime(post.createdAt)}</span>
               {post.platform !== 'none' && (
                 <>
-                  <span aria-hidden="true">·</span>
-                  <span>{platformLabel(post.platform)}</span>
+                  <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
+                  <span className="font-medium text-[#525E70]">{platformLabel(post.platform)}</span>
                 </>
               )}
               {post.postType === 'poster' && (
                 <>
-                  <span aria-hidden="true">·</span>
-                  <span>Poster</span>
+                  <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
+                  <span className="font-medium text-[#525E70]">Poster</span>
                 </>
               )}
             </div>
@@ -404,7 +404,7 @@ export function PostCard({
               onClick={() =>
                 onMessageAuthor(post.authorId, post.authorName, post.authorPhoto)
               }
-              className="px-2.5 py-1.5 text-xs font-medium text-[#5B6472] hover:text-[#2563EB] hover:bg-blue-50 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              className="px-2.5 py-1.5 text-xs font-semibold text-[#525E70] hover:text-[#2563EB] hover:bg-[#EEF4FF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               Message
             </button>
@@ -425,7 +425,7 @@ export function PostCard({
                   type="button"
                   onClick={() => setConfirmDelete(false)}
                   disabled={deleting}
-                  className="px-1.5 py-0.5 text-[11px] font-medium text-[#5B6472] hover:text-[#111827] cursor-pointer"
+                  className="px-1.5 py-0.5 text-[11px] font-medium text-[#525E70] hover:text-[#0B1220] cursor-pointer"
                 >
                   No
                 </button>
@@ -448,7 +448,7 @@ export function PostCard({
       {post.postType === 'poster' ? (
         <div className="space-y-3">
           {safePosterImg ? (
-            <div className="relative overflow-hidden rounded-xl border border-[#E8EBF0] bg-slate-100">
+            <div className="relative overflow-hidden rounded-xl border border-[#E5E9F0] bg-slate-100">
               <img
                 src={safePosterImg}
                 alt="Post poster"
@@ -457,12 +457,12 @@ export function PostCard({
                 className="w-full max-h-[460px] object-cover"
               />
               {post.text && (
-                <div className="p-4 bg-white border-t border-[#E8EBF0]">
-                  <p className="text-[15px] leading-relaxed text-[#111827] whitespace-pre-wrap break-words">
+                <div className="p-4 bg-white border-t border-[#E5E9F0]">
+                  <p className="text-[15px] leading-relaxed text-[#0B1220] whitespace-pre-wrap break-words">
                     {post.text}
                   </p>
                   {post.promoHandle && (
-                    <p className="mt-2 text-xs font-medium text-[#5B6472]">
+                    <p className="mt-2 text-xs font-medium text-[#525E70]">
                       {post.promoHandle}
                     </p>
                   )}
@@ -471,10 +471,10 @@ export function PostCard({
             </div>
           ) : (
             <div
-              className={`${posterStyle.bg} rounded-xl px-6 py-12 sm:py-14 flex flex-col items-center justify-center text-center min-h-[220px]`}
+              className={`${posterStyle.bg} rounded-xl px-6 py-12 sm:py-16 flex flex-col items-center justify-center text-center min-h-[220px] ring-1 ring-inset ring-black/5`}
             >
               <p
-                className={`font-display text-xl sm:text-2xl font-semibold leading-snug text-balance max-w-xl whitespace-pre-wrap break-words ${posterStyle.text}`}
+                className={`font-display text-xl sm:text-2xl font-semibold tracking-[-0.015em] leading-snug text-balance max-w-xl whitespace-pre-wrap break-words ${posterStyle.text}`}
               >
                 {post.text}
               </p>
@@ -487,9 +487,9 @@ export function PostCard({
           )}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {post.text && (
-            <p className="text-[15px] leading-relaxed text-[#111827] whitespace-pre-wrap break-words">
+            <p className="text-[15px] leading-[1.6] text-[#111827] whitespace-pre-wrap break-words">
               {post.text}
             </p>
           )}
@@ -505,16 +505,16 @@ export function PostCard({
       )}
 
       {/* Action Bar: Like, Comment, Share + Views Count */}
-      <div className="flex items-center justify-between gap-2 pt-3.5 mt-3.5 border-t border-[#F1F5F9]">
-        <div className="flex items-center gap-1 sm:gap-1.5">
+      <div className="flex items-center justify-between gap-2 pt-3 mt-4 border-t border-[#EEF1F6]">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={handleToggleLike}
             disabled={likeBusy}
-            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs sm:text-[13px] font-semibold transition-all active:scale-95 cursor-pointer ${
               liked
                 ? 'text-rose-600 bg-rose-50'
-                : 'text-[#5B6472] hover:text-[#111827] hover:bg-[#F3F4F6]'
+                : 'text-[#525E70] hover:text-[#0B1220] hover:bg-[#F3F5F8]'
             }`}
           >
             <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
@@ -524,10 +524,10 @@ export function PostCard({
           <button
             type="button"
             onClick={() => setCommentsOpen((o) => !o)}
-            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs sm:text-[13px] font-semibold transition-all active:scale-95 cursor-pointer ${
               commentsOpen
-                ? 'text-[#2563EB] bg-blue-50'
-                : 'text-[#5B6472] hover:text-[#111827] hover:bg-[#F3F4F6]'
+                ? 'text-[#2563EB] bg-[#EEF4FF]'
+                : 'text-[#525E70] hover:text-[#0B1220] hover:bg-[#F3F5F8]'
             }`}
           >
             <MessageCircle className="w-4 h-4" />
@@ -538,7 +538,7 @@ export function PostCard({
             type="button"
             onClick={handleShare}
             disabled={shareBusy}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium text-[#5B6472] hover:text-[#111827] hover:bg-[#F3F4F6] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs sm:text-[13px] font-semibold text-[#525E70] hover:text-[#0B1220] hover:bg-[#F3F5F8] transition-all active:scale-95 cursor-pointer whitespace-nowrap"
           >
             {copied ? (
               <>
@@ -555,7 +555,7 @@ export function PostCard({
         </div>
 
         <div
-          className="inline-flex items-center gap-1 text-xs text-[#64748B] px-2 tabular-nums whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#838FA1] px-2 tabular-nums whitespace-nowrap shrink-0"
           title="Post views"
         >
           <Eye className="w-3.5 h-3.5" />
@@ -565,9 +565,9 @@ export function PostCard({
 
       {/* Inline Comments Drawer */}
       {commentsOpen && (
-        <div className="pt-3.5 mt-3 border-t border-[#F1F5F9] space-y-3">
+        <div className="pt-3.5 mt-3 border-t border-[#EEF1F6] space-y-3 fade-in-soft">
           {comments.length === 0 ? (
-            <p className="text-xs text-[#64748B] py-1">
+            <p className="text-xs text-[#838FA1] py-1">
               No comments yet. Start the conversation below.
             </p>
           ) : (
@@ -580,13 +580,13 @@ export function PostCard({
                     size="xs"
                     className="mt-0.5"
                   />
-                  <div className="flex-1 min-w-0 bg-[#F7F8FA] rounded-xl px-3 py-2">
+                  <div className="flex-1 min-w-0 bg-[#F6F8FB] rounded-xl px-3.5 py-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-xs font-semibold text-[#111827] truncate">
+                        <span className="text-xs font-semibold text-[#0B1220] truncate">
                           {comment.authorName}
                         </span>
-                        <span className="text-[11px] text-[#64748B]">
+                        <span className="text-[11px] text-[#838FA1]">
                           {formatRelativeTime(comment.createdAt)}
                         </span>
                       </div>
@@ -601,7 +601,7 @@ export function PostCard({
                         </button>
                       )}
                     </div>
-                    <p className="text-sm text-[#1F2937] mt-0.5 break-words">
+                    <p className="text-sm text-[#1E293B] mt-0.5 break-words leading-relaxed">
                       {comment.text}
                     </p>
                   </div>
@@ -629,13 +629,13 @@ export function PostCard({
               onChange={(e) => setCommentText(e.target.value)}
               maxLength={500}
               placeholder="Write a comment..."
-              className="flex-1 min-w-0 h-10 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors"
+              className="input-pro flex-1 min-w-0 h-10 px-3.5 text-sm"
             />
             <button
               type="submit"
               disabled={!commentText.trim() || commentBusy}
               aria-label="Send comment"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#2563EB] text-white hover:bg-blue-700 disabled:opacity-40 transition-colors cursor-pointer shrink-0"
+              className="btn-primary inline-flex items-center justify-center w-10 h-10 disabled:opacity-40 cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>

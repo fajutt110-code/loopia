@@ -193,40 +193,42 @@ export function ChatView({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E8EBF0] overflow-hidden min-h-[560px] grid grid-cols-1 md:grid-cols-12">
+    <div className="surface-card overflow-hidden min-h-[560px] grid grid-cols-1 md:grid-cols-12">
       {/* Sidebar Conversations */}
       <aside
-        className={`md:col-span-4 border-r border-[#E8EBF0] flex flex-col ${
+        className={`md:col-span-4 border-r border-[#EEF1F6] flex flex-col bg-white ${
           activeConversationId ? 'hidden md:flex' : 'flex'
         }`}
       >
-        <div className="px-4 py-3.5 border-b border-[#E8EBF0] flex items-center justify-between">
-          <h2 className="font-display text-base font-semibold text-[#111827]">
+        <div className="px-4 py-3.5 border-b border-[#EEF1F6] flex items-center justify-between">
+          <h2 className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220]">
             Messages
           </h2>
           <button
             type="button"
             onClick={openNewChatDirectory}
             aria-label="Start new chat"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-blue-700 cursor-pointer"
+            className="btn-primary inline-flex items-center gap-1 px-3 py-1.5 text-xs cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             New
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto divide-y divide-[#F1F5F9]">
+        <div className="flex-1 overflow-y-auto divide-y divide-[#EEF1F6]">
           {conversations.length === 0 ? (
-            <div className="p-6 text-center">
-              <MessageCircle className="w-7 h-7 text-[#94A3B8] mx-auto mb-2" />
-              <p className="text-sm font-medium text-[#111827]">No chats yet</p>
-              <p className="text-xs text-[#64748B] mt-1 mb-4">
+            <div className="p-7 text-center">
+              <div className="w-11 h-11 rounded-2xl bg-[#EEF4FF] text-[#2563EB] flex items-center justify-center mx-auto mb-3">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <p className="text-sm font-semibold text-[#0B1220]">No chats yet</p>
+              <p className="text-xs text-[#525E70] mt-1 mb-4">
                 Start a direct message with another creator.
               </p>
               <button
                 type="button"
                 onClick={openNewChatDirectory}
-                className="px-4 py-2 rounded-xl bg-[#111827] text-white text-xs font-medium hover:bg-slate-800 cursor-pointer"
+                className="btn-ink px-4 py-2 text-xs cursor-pointer"
               >
                 Find Creators
               </button>
@@ -241,20 +243,20 @@ export function ChatView({
                   type="button"
                   onClick={() => onSelectConversation(conv.id)}
                   className={`w-full text-left px-4 py-3.5 flex items-center gap-3 transition-colors cursor-pointer ${
-                    isSelected ? 'bg-blue-50' : 'hover:bg-[#F7F8FA]'
+                    isSelected ? 'bg-[#EEF4FF]' : 'hover:bg-[#F6F8FB]'
                   }`}
                 >
                   <Avatar src={peer.photo} name={peer.name} size="md" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-[#111827] truncate">
+                      <span className="text-sm font-semibold text-[#0B1220] truncate">
                         {peer.name}
                       </span>
-                      <span className="text-[11px] text-[#94A3B8] shrink-0">
+                      <span className="text-[11px] text-[#838FA1] shrink-0">
                         {formatRelativeTime(conv.updatedAt)}
                       </span>
                     </div>
-                    <p className="text-xs text-[#5B6472] truncate mt-0.5">
+                    <p className="text-xs text-[#525E70] truncate mt-0.5">
                       {conv.lastMessage || 'Say hello'}
                     </p>
                   </div>
@@ -272,22 +274,24 @@ export function ChatView({
         }`}
       >
         {!activeConv ? (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-            <MessageCircle className="w-10 h-10 text-[#CBD5E1] mb-3" />
-            <h3 className="font-display text-base font-semibold text-[#111827]">
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#F6F8FB]/50">
+            <div className="w-12 h-12 rounded-2xl bg-white border border-[#E5E9F0] shadow-xs text-[#838FA1] flex items-center justify-center mb-3.5">
+              <MessageCircle className="w-6 h-6" />
+            </div>
+            <h3 className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220]">
               Select a conversation
             </h3>
-            <p className="text-sm text-[#64748B] mt-1 max-w-xs">
+            <p className="text-sm text-[#525E70] mt-1 max-w-xs leading-relaxed">
               Pick a chat from the left or start a new live conversation with any creator on Loopia.
             </p>
           </div>
         ) : (
           <>
-            <div className="px-4 py-3 border-b border-[#E8EBF0] flex items-center gap-3">
+            <div className="px-4 py-3 border-b border-[#EEF1F6] bg-white flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => onSelectConversation(null)}
-                className="md:hidden p-2 -ml-2 text-[#5B6472] hover:text-[#111827] cursor-pointer"
+                className="md:hidden p-2 -ml-2 rounded-xl text-[#525E70] hover:text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                 aria-label="Back to chats"
               >
                 <ArrowLeft className="w-5 h-5" />
@@ -298,19 +302,19 @@ export function ChatView({
                   <>
                     <Avatar src={peer.photo} name={peer.name} size="sm" />
                     <div className="min-w-0">
-                      <p className="font-display text-sm font-semibold text-[#111827] truncate">
+                      <p className="font-display text-sm font-bold text-[#0B1220] truncate">
                         {peer.name}
                       </p>
-                      <p className="text-xs text-[#64748B]">Direct Message</p>
+                      <p className="text-xs text-[#838FA1]">Direct Message</p>
                     </div>
                   </>
                 );
               })()}
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#F9FAFB]">
+            <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#F6F8FB]">
               {messages.length === 0 ? (
-                <p className="text-center text-xs text-[#94A3B8] py-8">
+                <p className="text-center text-xs text-[#838FA1] py-10">
                   Send your first message to start chatting.
                 </p>
               ) : (
@@ -324,14 +328,14 @@ export function ChatView({
                       <div
                         className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed break-words ${
                           mine
-                            ? 'bg-[#2563EB] text-white rounded-br-md'
-                            : 'bg-white border border-[#E8EBF0] text-[#111827] rounded-bl-md'
+                            ? 'bg-[#2563EB] text-white rounded-br-md shadow-[0_2px_10px_-3px_rgba(37,99,235,0.45)]'
+                            : 'bg-white border border-[#E5E9F0] text-[#0B1220] rounded-bl-md shadow-[0_1px_3px_rgba(11,18,32,0.04)]'
                         }`}
                       >
                         <p>{msg.text}</p>
                         <p
                           className={`text-[10px] mt-1 ${
-                            mine ? 'text-blue-100' : 'text-[#94A3B8]'
+                            mine ? 'text-blue-100/90' : 'text-[#838FA1]'
                           }`}
                         >
                           {formatRelativeTime(msg.createdAt)}
@@ -345,14 +349,14 @@ export function ChatView({
             </div>
 
             {chatError && (
-              <div className="px-4 py-2 text-xs text-rose-700 bg-rose-50 border-t border-rose-200">
+              <div className="px-4 py-2 text-xs font-medium text-rose-700 bg-rose-50 border-t border-rose-200">
                 {chatError}
               </div>
             )}
 
             <form
               onSubmit={handleSend}
-              className="p-3 border-t border-[#E8EBF0] bg-white flex items-center gap-2"
+              className="p-3 border-t border-[#EEF1F6] bg-white flex items-center gap-2"
             >
               <input
                 type="text"
@@ -360,13 +364,13 @@ export function ChatView({
                 onChange={(e) => setMessageText(e.target.value)}
                 maxLength={1000}
                 placeholder={`Write a message (${Math.max(0, effectiveLimits.maxDailyMessages - normalizeUserLimits(currentProfile.uid, userLimits).dailyMessages)} left today)...`}
-                className="flex-1 min-w-0 h-11 px-4 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                className="input-pro flex-1 min-w-0 h-11 px-4 text-sm"
               />
               <button
                 type="submit"
                 disabled={!messageText.trim() || sending}
                 aria-label="Send message"
-                className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#2563EB] text-white hover:bg-blue-700 disabled:opacity-40 cursor-pointer shrink-0"
+                className="btn-primary inline-flex items-center justify-center w-11 h-11 disabled:opacity-40 disabled:shadow-none cursor-pointer shrink-0"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -378,28 +382,29 @@ export function ChatView({
       {/* Start New Chat Creator Directory Modal */}
       {directoryOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1220]/55 backdrop-blur-sm p-0 sm:p-4 fade-in-soft"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E8EBF0] max-h-[80vh] flex flex-col overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8EBF0]">
-              <h3 className="font-display text-base font-semibold text-[#111827]">
+          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E9F0] max-h-[80vh] flex flex-col overflow-hidden shadow-2xl sheet-enter">
+            <div className="w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5 sm:hidden" />
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#EEF1F6]">
+              <h3 className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220]">
                 Start New Chat
               </h3>
               <button
                 type="button"
                 onClick={() => setDirectoryOpen(false)}
-                className="p-2 rounded-lg text-[#64748B] hover:bg-[#F3F4F6] cursor-pointer"
+                className="p-2 rounded-xl text-[#838FA1] hover:text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="overflow-y-auto p-3 space-y-1">
               {loadingDirectory ? (
-                <p className="text-sm text-[#64748B] text-center py-8">Loading creators...</p>
+                <p className="text-sm text-[#525E70] text-center py-8">Loading creators...</p>
               ) : directory.length === 0 ? (
-                <p className="text-sm text-[#64748B] text-center py-8">
+                <p className="text-sm text-[#525E70] text-center py-8">
                   No other creators have joined yet. Share your app link so friends can sign in and chat live!
                 </p>
               ) : (
@@ -413,14 +418,14 @@ export function ChatView({
                       await onStartChatWithUser(user);
                       onSelectConversation(convId);
                     }}
-                    className="w-full text-left flex items-center gap-3 p-3 rounded-xl hover:bg-[#F7F8FA] transition-colors cursor-pointer"
+                    className="w-full text-left flex items-center gap-3 p-3 rounded-xl hover:bg-[#F6F8FB] transition-colors cursor-pointer"
                   >
                     <Avatar src={user.photoURL} name={user.displayName} size="md" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-[#111827] truncate">
+                      <p className="text-sm font-semibold text-[#0B1220] truncate">
                         {user.displayName}
                       </p>
-                      <p className="text-xs text-[#64748B] truncate">@{user.handle}</p>
+                      <p className="text-xs text-[#525E70] truncate">@{user.handle}</p>
                     </div>
                   </button>
                 ))

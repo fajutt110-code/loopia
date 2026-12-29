@@ -655,12 +655,16 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#F7F8FA] flex items-center justify-center">
-        <div className="text-center space-y-2">
-          <span className="font-display text-2xl font-bold text-[#111827] tracking-tight">
+      <div className="min-h-screen bg-[#F3F5F8] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3 fade-in-soft">
+          <img
+            src="/pwa-192x192.png"
+            alt=""
+            className="w-12 h-12 rounded-2xl shadow-md ring-1 ring-black/5"
+          />
+          <span className="font-display text-xl font-bold text-[#0B1220] tracking-[-0.025em]">
             Loopia
           </span>
-          <p className="text-xs text-[#64748B]">Loading community...</p>
         </div>
       </div>
     );
@@ -737,17 +741,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] pb-20 md:pb-10">
+    <div className="min-h-screen bg-[#F3F5F8] pb-22 md:pb-12">
       {/* Top Bar Contract: [Brand] — [5 single-line nav links] — [1 primary action] */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8EBF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[52px] md:h-16 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 bg-white/88 backdrop-blur-xl border-b border-[#E5E9F0]/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[54px] md:h-16 flex items-center justify-between gap-6">
           <div className="flex items-center gap-1.5 min-w-0 shrink-0">
             {canGoBack && (
               <button
                 type="button"
                 onClick={handleGoBack}
                 aria-label="Go back"
-                className="p-2 -ml-1.5 rounded-lg text-[#111827] hover:bg-[#F3F4F6] active:scale-95 transition-all cursor-pointer shrink-0"
+                className="p-2 -ml-1.5 rounded-xl text-[#0B1220] hover:bg-[#F3F5F8] active:scale-95 transition-all cursor-pointer shrink-0"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
@@ -755,18 +759,18 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleNavClick('feed')}
-              className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2.5 font-display text-[19px] font-bold tracking-[-0.025em] text-[#0B1220] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <img
                 src="/pwa-192x192.png"
                 alt=""
-                className="w-7 h-7 rounded-lg shrink-0"
+                className="w-7 h-7 md:w-8 md:h-8 rounded-[9px] shadow-xs ring-1 ring-black/5 shrink-0"
               />
               Loopia
             </button>
           </div>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5B6472]">
+          <nav className="hidden md:flex items-center gap-1 text-sm font-medium text-[#525E70]">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -774,13 +778,16 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`py-5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative px-4 py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'border-[#2563EB] text-[#111827] font-semibold'
-                      : 'border-transparent hover:text-[#111827]'
+                      ? 'text-[#0B1220] font-semibold'
+                      : 'hover:text-[#0B1220]'
                   }`}
                 >
                   {item.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#2563EB]" />
+                  )}
                 </button>
               );
             })}
@@ -788,14 +795,17 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleNavClick('admin')}
-                className={`inline-flex items-center gap-1 py-5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative inline-flex items-center gap-1.5 px-4 py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'admin'
-                    ? 'border-[#2563EB] text-[#111827] font-semibold'
-                    : 'border-transparent hover:text-[#111827]'
+                    ? 'text-[#0B1220] font-semibold'
+                    : 'hover:text-[#0B1220]'
                 }`}
               >
                 <Shield className="w-3.5 h-3.5 text-[#2563EB]" />
                 Admin
+                {activeTab === 'admin' && (
+                  <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#2563EB]" />
+                )}
               </button>
             )}
           </nav>
@@ -806,7 +816,7 @@ export default function App() {
                 type="button"
                 onClick={() => handleNavClick('admin')}
                 aria-label="Open Admin Panel"
-                className="md:hidden p-2 rounded-lg text-[#2563EB] hover:bg-blue-50 cursor-pointer"
+                className="md:hidden p-2 rounded-xl text-[#2563EB] hover:bg-[#EEF4FF] cursor-pointer"
               >
                 <Shield className="w-4 h-4" />
               </button>
@@ -827,7 +837,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => openCreateModal('video_link')}
-              className="inline-flex items-center gap-1.5 px-3.5 md:px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs md:text-sm font-medium hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-primary inline-flex items-center gap-1.5 px-3.5 md:px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Create
@@ -842,138 +852,161 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Rail (Desktop) */}
             <aside className="hidden lg:block lg:col-span-3 sticky top-24 space-y-4">
-              <div className="bg-white rounded-2xl border border-[#E8EBF0] p-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setViewedProfileId(profile.uid);
-                    setActiveTab('profile');
-                  }}
-                  className="w-full text-left flex items-center gap-3 cursor-pointer group"
-                >
-                  <Avatar src={profile.photoURL} name={profile.displayName} size="lg" />
-                  <div className="min-w-0">
-                    <p className="font-display text-sm font-semibold text-[#111827] group-hover:text-[#2563EB] inline-flex items-center gap-1 max-w-full">
-                      <span className="truncate">{profile.displayName}</span>
-                      {isCurrentUserPro && (
-                        <BadgeCheck className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                      )}
-                    </p>
-                    <p className="text-xs text-[#5B6472] truncate">@{profile.handle}</p>
+              <div className="surface-card overflow-hidden">
+                <div className="h-14 bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB]" />
+                <div className="px-4 pb-4 -mt-7">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setViewedProfileId(profile.uid);
+                      setActiveTab('profile');
+                    }}
+                    className="w-full text-left flex flex-col gap-2 cursor-pointer group"
+                  >
+                    <div className="w-14 h-14 rounded-full ring-[3px] ring-white bg-white shadow-sm overflow-hidden">
+                      <Avatar src={profile.photoURL} name={profile.displayName} size="lg" className="w-full h-full" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display text-[15px] font-bold text-[#0B1220] group-hover:text-[#2563EB] inline-flex items-center gap-1 max-w-full transition-colors">
+                        <span className="truncate">{profile.displayName}</span>
+                        {isCurrentUserPro && (
+                          <BadgeCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
+                        )}
+                      </p>
+                      <p className="text-xs text-[#64748B] truncate">@{profile.handle}</p>
+                    </div>
+                  </button>
+                  <div className="mt-4 pt-3.5 border-t border-[#EEF1F6] grid grid-cols-2 gap-2 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('groups')}
+                      className="py-2 rounded-xl hover:bg-[#F3F5F8] transition-colors cursor-pointer"
+                    >
+                      <p className="font-display text-base font-bold text-[#0B1220] tabular-nums">
+                        {joinedGroups.length}
+                      </p>
+                      <p className="text-[11px] font-medium text-[#64748B]">Groups</p>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('pages')}
+                      className="py-2 rounded-xl hover:bg-[#F3F5F8] transition-colors cursor-pointer"
+                    >
+                      <p className="font-display text-base font-bold text-[#0B1220] tabular-nums">
+                        {ownedPages.length}
+                      </p>
+                      <p className="text-[11px] font-medium text-[#64748B]">My Pages</p>
+                    </button>
                   </div>
-                </button>
-                <div className="mt-4 pt-3.5 border-t border-[#F1F5F9] grid grid-cols-2 gap-2 text-center">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('groups')}
-                    className="py-2 rounded-xl hover:bg-[#F7F8FA] transition-colors cursor-pointer"
-                  >
-                    <p className="font-display text-base font-bold text-[#111827] tabular-nums">
-                      {joinedGroups.length}
-                    </p>
-                    <p className="text-[11px] text-[#5B6472]">Groups</p>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('pages')}
-                    className="py-2 rounded-xl hover:bg-[#F7F8FA] transition-colors cursor-pointer"
-                  >
-                    <p className="font-display text-base font-bold text-[#111827] tabular-nums">
-                      {ownedPages.length}
-                    </p>
-                    <p className="text-[11px] text-[#5B6472]">My Pages</p>
-                  </button>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-[#E8EBF0] p-3 space-y-1">
+              <div className="surface-card p-2.5 space-y-0.5">
                 <button
                   type="button"
                   onClick={() => openCreateModal('video_link')}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#111827] hover:bg-[#F7F8FA] cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                 >
-                  <Video className="w-4 h-4 text-[#2563EB]" />
+                  <Video className="w-4 h-4 text-[#2563EB] shrink-0" />
                   Share Video Link
                 </button>
                 <button
                   type="button"
                   onClick={() => openCreateModal('poster')}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#111827] hover:bg-[#F7F8FA] cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                 >
-                  <ImageIcon className="w-4 h-4 text-[#2563EB]" />
+                  <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
                   Design Text Poster
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNavClick('profile')}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#111827] hover:bg-[#F7F8FA] cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                 >
-                  <TrendingUp className="w-4 h-4 text-[#2563EB]" />
+                  <TrendingUp className="w-4 h-4 text-[#2563EB] shrink-0" />
                   Creator Dashboard
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNavClick('profile')}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#111827] hover:bg-[#F7F8FA] cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-600" />
+                  <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
                   Pro &amp; Promotion
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNavClick('profile')}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#111827] hover:bg-[#F7F8FA] cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-[#525E70] hover:bg-[#F3F5F8] hover:text-[#0B1220] transition-colors cursor-pointer"
                 >
-                  <UserIcon className="w-4 h-4 text-[#5B6472]" />
+                  <UserIcon className="w-4 h-4 shrink-0" />
                   Edit Channel Links
                 </button>
                 <button
                   type="button"
                   onClick={() => setRulesModalOpen(true)}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#5B6472] hover:bg-[#F7F8FA] hover:text-[#111827] cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-[#525E70] hover:bg-[#F3F5F8] hover:text-[#0B1220] transition-colors cursor-pointer"
                 >
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  Posting Rules &amp; Limits
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                  Posting Rules
                 </button>
                 {isAdmin && (
                   <button
                     type="button"
                     onClick={() => handleNavClick('admin')}
-                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#2563EB] hover:bg-blue-50 cursor-pointer"
+                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-semibold text-[#2563EB] hover:bg-[#EEF4FF] transition-colors cursor-pointer"
                   >
-                    <Shield className="w-4 h-4" />
+                    <Shield className="w-4 h-4 shrink-0" />
                     Admin Panel
                   </button>
                 )}
                 <PWAInstallButton variant="menu" />
               </div>
-              <div className="bg-white rounded-2xl border border-[#E8EBF0] px-4 py-3 text-xs text-[#5B6472] flex items-center justify-between">
-                <span>Posts today</span>
-                <span className="font-semibold text-[#111827] tabular-nums">
-                  {normalizedLimits.dailyPosts} / {effectiveLimits.maxDailyProfilePosts}
-                </span>
+
+              <div className="surface-card px-4 py-3.5 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#525E70]">Posts today</span>
+                  <span className="font-semibold text-[#0B1220] tabular-nums">
+                    {normalizedLimits.dailyPosts} / {effectiveLimits.maxDailyProfilePosts}
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-[#E8ECF2] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      normalizedLimits.dailyPosts >= effectiveLimits.maxDailyProfilePosts
+                        ? 'bg-rose-500'
+                        : 'bg-[#2563EB]'
+                    }`}
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        (normalizedLimits.dailyPosts / Math.max(1, effectiveLimits.maxDailyProfilePosts)) * 100
+                      )}%`,
+                    }}
+                  />
+                </div>
               </div>
             </aside>
 
             {/* Center Stream */}
             <section className="lg:col-span-6 space-y-4">
               {/* Quick Composer Card */}
-              <div className="bg-white rounded-2xl border border-[#E8EBF0] p-4 space-y-3">
+              <div className="surface-card p-4 space-y-3">
                 <div className="flex items-center gap-3">
                   <Avatar src={profile.photoURL} name={profile.displayName} size="md" />
                   <button
                     type="button"
                     onClick={() => openCreateModal('text')}
-                    className="flex-1 text-left h-11 px-4 rounded-xl bg-[#F7F8FA] hover:bg-[#EEF1F5] text-sm text-[#64748B] transition-colors cursor-pointer truncate"
+                    className="flex-1 text-left h-11 px-4 rounded-xl bg-[#F6F8FB] border border-[#E5E9F0] hover:border-[#CFD6E2] hover:bg-[#EFF2F7] text-sm text-[#64748B] transition-colors cursor-pointer truncate"
                   >
                     Share a video link, poster, or update...
                   </button>
                 </div>
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#F1F5F9]">
+                <div className="grid grid-cols-3 gap-1.5 pt-2.5 border-t border-[#EEF1F6]">
                   <button
                     type="button"
                     onClick={() => openCreateModal('video_link')}
-                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#5B6472] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors cursor-pointer whitespace-nowrap"
+                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold text-[#525E70] hover:bg-[#EEF4FF] hover:text-[#2563EB] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <Video className="w-4 h-4 text-[#2563EB]" />
                     Video Link
@@ -981,7 +1014,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openCreateModal('poster')}
-                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#5B6472] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors cursor-pointer whitespace-nowrap"
+                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold text-[#525E70] hover:bg-emerald-50 hover:text-emerald-700 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <ImageIcon className="w-4 h-4 text-emerald-600" />
                     Poster
@@ -989,7 +1022,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openCreateModal('text')}
-                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#5B6472] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors cursor-pointer whitespace-nowrap"
+                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold text-[#525E70] hover:bg-amber-50 hover:text-amber-700 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <FileText className="w-4 h-4 text-amber-600" />
                     Text Post
@@ -997,16 +1030,16 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Ranking Mode & Category Filter */}
-              <div className="space-y-2">
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white border border-[#E8EBF0]">
+              {/* Unified Ranking & Category Filter Bar */}
+              <div className="surface-card p-1.5 space-y-1.5">
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F3F5F8]">
                   <button
                     type="button"
                     onClick={() => setFeedSortMode('for_you')}
-                    className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       feedSortMode === 'for_you'
-                        ? 'bg-[#2563EB] text-white shadow-sm'
-                        : 'text-[#5B6472] hover:bg-[#F7F8FA] hover:text-[#111827]'
+                        ? 'bg-[#2563EB] text-white shadow-xs'
+                        : 'text-[#525E70] hover:text-[#0B1220]'
                     }`}
                   >
                     <Flame className="w-3.5 h-3.5" />
@@ -1015,10 +1048,10 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setFeedSortMode('latest')}
-                    className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       feedSortMode === 'latest'
-                        ? 'bg-[#111827] text-white shadow-sm'
-                        : 'text-[#5B6472] hover:bg-[#F7F8FA] hover:text-[#111827]'
+                        ? 'bg-[#0B1220] text-white shadow-xs'
+                        : 'text-[#525E70] hover:text-[#0B1220]'
                     }`}
                   >
                     <Clock className="w-3.5 h-3.5" />
@@ -1026,7 +1059,7 @@ export default function App() {
                   </button>
                 </div>
 
-                <div className="flex items-center gap-1 p-1 rounded-xl bg-[#EAECEF] overflow-x-auto no-scrollbar">
+                <div className="flex items-center gap-1 px-0.5 pt-0.5 overflow-x-auto no-scrollbar">
                   {(
                     [
                       ['all', 'All'],
@@ -1041,10 +1074,10 @@ export default function App() {
                       key={value}
                       type="button"
                       onClick={() => setFeedFilter(value)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         feedFilter === value
-                          ? 'bg-white text-[#111827] shadow-sm'
-                          : 'text-[#5B6472] hover:text-[#111827]'
+                          ? 'bg-[#EEF4FF] text-[#2563EB]'
+                          : 'text-[#64748B] hover:bg-[#F3F5F8] hover:text-[#0B1220]'
                       }`}
                     >
                       {label}
@@ -1055,17 +1088,31 @@ export default function App() {
 
               {/* Feed Posts */}
               {loadingPosts ? (
-                <div className="bg-white rounded-2xl border border-[#E8EBF0] p-10 text-center text-sm text-[#64748B]">
-                  Loading feed...
+                <div className="space-y-4">
+                  {[0, 1].map((n) => (
+                    <div key={n} className="surface-card p-5 space-y-3 animate-pulse">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-[#E8ECF2]" />
+                        <div className="space-y-1.5 flex-1">
+                          <div className="h-3.5 w-32 rounded bg-[#E8ECF2]" />
+                          <div className="h-3 w-44 rounded bg-[#F1F4F8]" />
+                        </div>
+                      </div>
+                      <div className="h-4 w-5/6 rounded bg-[#F1F4F8]" />
+                      <div className="h-44 w-full rounded-xl bg-[#EEF1F6]" />
+                    </div>
+                  ))}
                 </div>
               ) : filteredFeedPosts.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-[#E8EBF0] p-10 text-center space-y-4">
-                  <Compass className="w-9 h-9 text-[#94A3B8] mx-auto" />
+                <div className="surface-card p-10 text-center space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#EEF4FF] text-[#2563EB] flex items-center justify-center mx-auto">
+                    <Compass className="w-6 h-6" />
+                  </div>
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-[#111827]">
+                    <h3 className="font-display text-lg font-bold text-[#0B1220]">
                       {posts.length === 0 ? 'Your feed is ready' : 'No matching posts'}
                     </h3>
-                    <p className="text-sm text-[#5B6472] mt-1 max-w-sm mx-auto">
+                    <p className="text-sm text-[#525E70] mt-1 max-w-sm mx-auto leading-relaxed">
                       {posts.length === 0
                         ? 'Publish your first YouTube, TikTok, or Instagram link, or load a starter sample pack to preview everything.'
                         : 'Try switching filters or share the first post in this category.'}
@@ -1075,7 +1122,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => openCreateModal('video_link')}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-medium hover:bg-blue-700 cursor-pointer"
+                      className="btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 text-sm cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                       Create First Post
@@ -1085,7 +1132,7 @@ export default function App() {
                         type="button"
                         disabled={seeding}
                         onClick={handleLoadSample}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#111827] text-white text-sm font-medium hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+                        className="btn-ink inline-flex items-center gap-1.5 px-5 py-2.5 text-sm disabled:opacity-50 cursor-pointer"
                       >
                         <Sparkles className="w-4 h-4" />
                         {seeding ? 'Loading...' : 'Load Sample Community'}
@@ -1122,15 +1169,15 @@ export default function App() {
 
             {/* Right Rail (Desktop Discovery) */}
             <aside className="hidden lg:block lg:col-span-3 sticky top-24 space-y-4">
-              <div className="bg-white rounded-2xl border border-[#E8EBF0] p-4 space-y-3">
+              <div className="surface-card p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-sm font-semibold text-[#111827]">
+                  <h3 className="font-display text-sm font-bold text-[#0B1220]">
                     Groups
                   </h3>
                   <button
                     type="button"
                     onClick={() => handleNavClick('groups')}
-                    className="text-xs font-medium text-[#2563EB] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer"
                   >
                     See all
                   </button>
@@ -1147,15 +1194,15 @@ export default function App() {
                           setSelectedGroupId(g.id);
                           setActiveTab('groups');
                         }}
-                        className="w-full text-left flex items-center gap-2.5 group cursor-pointer"
+                        className="w-full text-left flex items-center gap-3 p-1.5 -mx-1.5 rounded-xl hover:bg-[#F3F5F8] transition-colors group cursor-pointer"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-slate-200 overflow-hidden shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-200 to-slate-300 overflow-hidden shrink-0 ring-1 ring-inset ring-black/5">
                           {g.coverUrl && (
-                            <img src={g.coverUrl} alt={g.name} className="w-full h-full object-cover" />
+                            <img src={g.coverUrl} alt={g.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                           )}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-[#111827] group-hover:text-[#2563EB] truncate">
+                          <p className="text-sm font-semibold text-[#0B1220] group-hover:text-[#2563EB] truncate transition-colors">
                             {g.name}
                           </p>
                           <p className="text-xs text-[#64748B] tabular-nums">
@@ -1168,15 +1215,15 @@ export default function App() {
                 )}
               </div>
 
-              <div className="bg-white rounded-2xl border border-[#E8EBF0] p-4 space-y-3">
+              <div className="surface-card p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-sm font-semibold text-[#111827]">
+                  <h3 className="font-display text-sm font-bold text-[#0B1220]">
                     Creator Pages
                   </h3>
                   <button
                     type="button"
                     onClick={() => handleNavClick('pages')}
-                    className="text-xs font-medium text-[#2563EB] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer"
                   >
                     See all
                   </button>
@@ -1193,15 +1240,15 @@ export default function App() {
                           setSelectedPageId(p.id);
                           setActiveTab('pages');
                         }}
-                        className="w-full text-left flex items-center gap-2.5 group cursor-pointer"
+                        className="w-full text-left flex items-center gap-3 p-1.5 -mx-1.5 rounded-xl hover:bg-[#F3F5F8] transition-colors group cursor-pointer"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-slate-200 overflow-hidden shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-200 to-slate-300 overflow-hidden shrink-0 ring-1 ring-inset ring-black/5">
                           {p.coverUrl && (
-                            <img src={p.coverUrl} alt={p.name} className="w-full h-full object-cover" />
+                            <img src={p.coverUrl} alt={p.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                           )}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-[#111827] group-hover:text-[#2563EB] truncate">
+                          <p className="text-sm font-semibold text-[#0B1220] group-hover:text-[#2563EB] truncate transition-colors">
                             {p.name}
                           </p>
                           <p className="text-xs text-[#64748B] tabular-nums">
@@ -1350,10 +1397,10 @@ export default function App() {
         )}
       </main>
 
-      {/* Fixed Mobile Bottom Tab Bar (58px + 52px header = 110px <= 15% mobile sticky cap) */}
+      {/* Fixed Mobile Bottom Tab Bar (58px + 54px header <= 15% mobile sticky cap) */}
       <nav
         aria-label="Primary mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-[58px] bg-white/95 backdrop-blur-md border-t border-[#E8EBF0] grid grid-cols-5 items-center"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-[58px] pb-safe bg-white/92 backdrop-blur-xl border-t border-[#E5E9F0] grid grid-cols-5 items-center shadow-[0_-4px_20px_-10px_rgba(11,18,32,0.08)]"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -1363,12 +1410,15 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => handleNavClick(item.id)}
-              className={`flex flex-col items-center justify-center h-full transition-colors cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center h-full transition-colors cursor-pointer ${
                 isActive ? 'text-[#2563EB]' : 'text-[#64748B]'
               }`}
             >
-              <Icon className="w-5 h-5" strokeWidth={isActive ? 2.4 : 1.9} />
-              <span className="text-[10px] font-medium mt-0.5 leading-none">
+              {isActive && (
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-[2.5px] rounded-full bg-[#2563EB]" />
+              )}
+              <Icon className="w-5 h-5" strokeWidth={isActive ? 2.4 : 1.85} />
+              <span className={`text-[10px] mt-0.5 leading-none ${isActive ? 'font-semibold' : 'font-medium'}`}>
                 {item.label}
               </span>
             </button>

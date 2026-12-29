@@ -219,14 +219,14 @@ export function GroupsView({
             setConfirmDeleteGroup(false);
             onSelectGroup(null);
           }}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5B6472] hover:text-[#111827] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#525E70] hover:text-[#0B1220] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           All Groups
         </button>
 
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] overflow-hidden">
-          <div className="relative h-44 sm:h-52 bg-slate-200">
+        <div className="surface-card overflow-hidden">
+          <div className="relative h-44 sm:h-56 bg-[#0B1220]">
             {activeGroup.coverUrl && (
               <img
                 src={sanitizeOptionalMediaUrl(activeGroup.coverUrl)}
@@ -235,19 +235,19 @@ export function GroupsView({
                 className="w-full h-full object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-[#070B14]/25 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 text-white">
-              <p className="text-xs text-white/85 mb-1">
+              <p className="text-xs font-medium text-white/85 mb-1">
                 {activeGroup.category} · <span className="tabular-nums">{activeGroup.membersCount}</span> members
               </p>
-              <h2 className="font-display text-2xl font-bold leading-tight">
+              <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.02em] leading-tight">
                 {activeGroup.name}
               </h2>
             </div>
           </div>
 
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-[#5B6472] max-w-xl leading-relaxed">
+            <p className="text-sm text-[#525E70] max-w-xl leading-relaxed">
               {activeGroup.description || 'Public community group for sharing updates and video links.'}
             </p>
             <div className="flex items-center gap-2 shrink-0">
@@ -255,7 +255,7 @@ export function GroupsView({
                 <button
                   type="button"
                   onClick={() => onOpenCreatePost(activeGroup)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-medium hover:bg-blue-700 cursor-pointer whitespace-nowrap"
+                  className="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="w-4 h-4" />
                   Post in Group
@@ -266,10 +266,10 @@ export function GroupsView({
                   type="button"
                   disabled={busyId === activeGroup.id}
                   onClick={() => handleToggleMembership(activeGroup)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isJoined
-                      ? 'bg-[#F3F4F6] text-[#111827] hover:bg-slate-200'
-                      : 'bg-[#111827] text-white hover:bg-slate-800'
+                      ? 'bg-[#EEF4FF] text-[#2563EB] hover:bg-[#E0ECFF]'
+                      : 'btn-ink'
                   }`}
                 >
                   {isJoined ? 'Joined' : 'Join Group'}
@@ -277,13 +277,13 @@ export function GroupsView({
               )}
               {(isOwner || isAdmin) &&
                 (confirmDeleteGroup ? (
-                  <div className="flex items-center gap-1 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-2">
+                  <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-2">
                     <span className="text-xs font-medium text-rose-700">Delete?</span>
                     <button
                       type="button"
                       disabled={deletingGroup}
                       onClick={() => handleDeleteGroup(activeGroup)}
-                      className="px-2 py-0.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded cursor-pointer disabled:opacity-50"
+                      className="px-2 py-0.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer disabled:opacity-50"
                     >
                       {deletingGroup ? '...' : 'Yes'}
                     </button>
@@ -291,7 +291,7 @@ export function GroupsView({
                       type="button"
                       disabled={deletingGroup}
                       onClick={() => setConfirmDeleteGroup(false)}
-                      className="px-1.5 py-0.5 text-xs font-medium text-[#5B6472] hover:text-[#111827] cursor-pointer"
+                      className="px-1.5 py-0.5 text-xs font-medium text-[#525E70] hover:text-[#0B1220] cursor-pointer"
                     >
                       No
                     </button>
@@ -302,7 +302,7 @@ export function GroupsView({
                     onClick={() => setConfirmDeleteGroup(true)}
                     aria-label="Delete group"
                     title="Delete group"
-                    className="p-2.5 rounded-xl text-[#94A3B8] hover:text-rose-600 hover:bg-rose-50 border border-[#E8EBF0] transition-colors cursor-pointer"
+                    className="p-2.5 rounded-xl text-[#838FA1] hover:text-rose-600 hover:bg-rose-50 border border-[#E5E9F0] transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -313,8 +313,8 @@ export function GroupsView({
 
         <div className="space-y-4">
           {groupPosts.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#E8EBF0] p-8 text-center">
-              <p className="text-sm text-[#5B6472]">
+            <div className="surface-card p-8 text-center">
+              <p className="text-sm text-[#525E70]">
                 {isJoined
                   ? 'No posts in this group yet. Share the first video link or update.'
                   : 'Join this group to share posts and video links with members.'}
@@ -345,8 +345,8 @@ export function GroupsView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#111827]">Groups</h2>
-          <p className="text-sm text-[#5B6472] mt-0.5 tabular-nums">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0B1220]">Groups</h2>
+          <p className="text-sm text-[#525E70] mt-0.5 tabular-nums">
             {createdByMeCount} / {effectiveLimits.maxGroupsPerProfile} groups created · Join unlimited public groups
           </p>
         </div>
@@ -354,7 +354,7 @@ export function GroupsView({
           type="button"
           onClick={() => setModalOpen(true)}
           disabled={!canCreateGroup}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-medium hover:bg-blue-700 disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap"
+          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           {canCreateGroup ? 'New Group' : `Limit (${effectiveLimits.maxGroupsPerProfile}/${effectiveLimits.maxGroupsPerProfile})`}
@@ -362,18 +362,20 @@ export function GroupsView({
       </div>
 
       {groups.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] p-10 text-center">
-          <Users className="w-8 h-8 text-[#94A3B8] mx-auto mb-3" />
-          <h3 className="font-display text-base font-semibold text-[#111827]">
+        <div className="surface-card p-10 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#EEF4FF] text-[#2563EB] flex items-center justify-center mx-auto mb-3.5">
+            <Users className="w-6 h-6" />
+          </div>
+          <h3 className="font-display text-base font-semibold text-[#0B1220]">
             No groups yet
           </h3>
-          <p className="text-sm text-[#5B6472] mt-1 mb-5">
+          <p className="text-sm text-[#525E70] mt-1 mb-5 max-w-xs mx-auto">
             Create a group for your niche so creators can join and post together.
           </p>
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="px-5 py-2.5 rounded-xl bg-[#111827] text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
+            className="btn-ink px-5 py-2.5 text-sm cursor-pointer"
           >
             Create First Group
           </button>
@@ -386,47 +388,47 @@ export function GroupsView({
             return (
               <div
                 key={group.id}
-                className="bg-white rounded-2xl border border-[#E8EBF0] overflow-hidden flex flex-col"
+                className="surface-card-interactive overflow-hidden flex flex-col"
               >
                 <button
                   type="button"
                   onClick={() => onSelectGroup(group.id)}
-                  className="relative h-36 bg-slate-200 text-left cursor-pointer group"
+                  className="relative h-36 bg-[#0B1220] text-left cursor-pointer group overflow-hidden"
                 >
                   {group.coverUrl && (
                     <img
                       src={sanitizeOptionalMediaUrl(group.coverUrl)}
                       alt={group.name}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/65 via-transparent to-transparent" />
                 </button>
                 <div className="p-4 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <p className="text-xs text-[#5B6472]">
+                    <p className="text-xs font-medium text-[#525E70]">
                       {group.category} · <span className="tabular-nums">{group.membersCount}</span> members
                     </p>
                     <button
                       type="button"
                       onClick={() => onSelectGroup(group.id)}
-                      className="font-display text-base font-semibold text-[#111827] hover:text-[#2563EB] mt-1 text-left cursor-pointer"
+                      className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220] hover:text-[#2563EB] transition-colors mt-1 text-left cursor-pointer"
                     >
                       {group.name}
                     </button>
                     {group.description && (
-                      <p className="text-sm text-[#5B6472] mt-1 line-clamp-2">
+                      <p className="text-sm text-[#525E70] mt-1 line-clamp-2 leading-relaxed">
                         {group.description}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 pt-3 border-t border-[#F1F5F9]">
+                  <div className="flex items-center gap-2 pt-3 border-t border-[#EEF1F6]">
                     <button
                       type="button"
                       onClick={() => onSelectGroup(group.id)}
-                      className="flex-1 py-2 rounded-xl bg-[#F3F4F6] text-sm font-medium text-[#111827] hover:bg-slate-200 transition-colors cursor-pointer"
+                      className="flex-1 py-2 rounded-xl bg-[#F3F5F8] text-sm font-semibold text-[#0B1220] hover:bg-[#E5E9F0] transition-colors cursor-pointer"
                     >
                       Open
                     </button>
@@ -435,10 +437,10 @@ export function GroupsView({
                         type="button"
                         disabled={busyId === group.id}
                         onClick={() => handleToggleMembership(group)}
-                        className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                        className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                           isJoined
-                            ? 'bg-blue-50 text-[#2563EB]'
-                            : 'bg-[#111827] text-white hover:bg-slate-800'
+                            ? 'bg-[#EEF4FF] text-[#2563EB] hover:bg-[#E0ECFF]'
+                            : 'btn-ink'
                         }`}
                       >
                         {isJoined ? 'Joined' : 'Join'}
@@ -455,19 +457,20 @@ export function GroupsView({
       {/* Create Group Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1220]/55 backdrop-blur-sm p-0 sm:p-4 fade-in-soft"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E8EBF0] overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8EBF0]">
-              <h3 className="font-display text-lg font-semibold text-[#111827]">
+          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E9F0] overflow-hidden shadow-2xl sheet-enter">
+            <div className="w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5 sm:hidden" />
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#EEF1F6]">
+              <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#0B1220]">
                 Create Group
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-2 rounded-lg text-[#64748B] hover:bg-[#F3F4F6] cursor-pointer"
+                className="p-2 rounded-xl text-[#838FA1] hover:text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -475,7 +478,7 @@ export function GroupsView({
 
             <form onSubmit={handleCreateGroup} className="p-5 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Group name
                 </label>
                 <input
@@ -484,18 +487,18 @@ export function GroupsView({
                   onChange={(e) => setName(e.target.value)}
                   maxLength={60}
                   placeholder="e.g., Pakistan Tech Creators"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-11 px-3.5 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Category
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as GroupCategory)}
-                  className="w-full h-11 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB]"
+                  className="input-pro w-full h-11 px-3 text-sm"
                 >
                   {GROUP_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -506,7 +509,7 @@ export function GroupsView({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Description
                 </label>
                 <textarea
@@ -515,12 +518,12 @@ export function GroupsView({
                   rows={3}
                   maxLength={300}
                   placeholder="What do members share in this group?"
-                  className="w-full p-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white resize-none"
+                  className="input-pro w-full p-3.5 text-sm resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Cover image
                 </label>
                 <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -529,8 +532,8 @@ export function GroupsView({
                       key={preset.url}
                       type="button"
                       onClick={() => setCoverUrl(preset.url)}
-                      className={`shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 cursor-pointer ${
-                        coverUrl === preset.url ? 'border-[#2563EB]' : 'border-transparent'
+                      className={`shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                        coverUrl === preset.url ? 'border-[#2563EB] scale-[1.03]' : 'border-transparent opacity-80 hover:opacity-100'
                       }`}
                     >
                       <img src={preset.url} alt={preset.label} className="w-full h-full object-cover" />
@@ -539,20 +542,20 @@ export function GroupsView({
                 </div>
               </div>
 
-              {formError && <p className="text-xs text-rose-600">{formError}</p>}
+              {formError && <p className="text-xs font-medium text-rose-600">{formError}</p>}
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#EEF1F6]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#5B6472] hover:bg-[#F3F4F6] cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#525E70] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+                  className="btn-primary px-5 py-2.5 text-sm disabled:opacity-50 cursor-pointer"
                 >
                   {creating ? 'Creating...' : 'Create Group'}
                 </button>

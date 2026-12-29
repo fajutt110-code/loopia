@@ -401,17 +401,17 @@ export function ReelsView({
   return (
     <div className="space-y-4">
       {/* Platform Filter Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[#EAECEF] overflow-x-auto no-scrollbar">
+      <div className="surface-card p-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
           {(['all', 'youtube', 'tiktok', 'instagram'] as const).map((plat) => (
             <button
               key={plat}
               type="button"
               onClick={() => setPlatformFilter(plat)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 platformFilter === plat
-                  ? 'bg-white text-[#111827] shadow-sm'
-                  : 'text-[#5B6472] hover:text-[#111827]'
+                  ? 'bg-[#EEF4FF] text-[#2563EB]'
+                  : 'text-[#525E70] hover:bg-[#F3F5F8] hover:text-[#0B1220]'
               }`}
             >
               {plat === 'all' ? 'All Reels' : platformLabel(plat)}
@@ -422,7 +422,7 @@ export function ReelsView({
         <button
           type="button"
           onClick={onOpenCreateVideo}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs sm:text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           Add Reel Link
@@ -430,17 +430,17 @@ export function ReelsView({
       </div>
 
       {!currentPost ? (
-        <div className="bg-white rounded-2xl border border-[#E8EBF0] p-10 text-center">
-          <h3 className="font-display text-lg font-semibold text-[#111827]">
+        <div className="surface-card p-12 text-center">
+          <h3 className="font-display text-lg font-bold text-[#0B1220]">
             No Reels in this filter yet
           </h3>
-          <p className="text-sm text-[#5B6472] mt-1.5 mb-5 max-w-sm mx-auto">
+          <p className="text-sm text-[#525E70] mt-1.5 mb-5 max-w-sm mx-auto leading-relaxed">
             Share a YouTube, TikTok, or Instagram link to appear in the vertical Reels feed.
           </p>
           <button
             type="button"
             onClick={onOpenCreateVideo}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] text-white text-sm font-medium hover:bg-slate-800 cursor-pointer"
+            className="btn-ink inline-flex items-center gap-2 px-5 py-2.5 text-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add First Reel
@@ -453,12 +453,12 @@ export function ReelsView({
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative w-full max-w-[440px] rounded-3xl bg-[#09090B] border border-slate-800 overflow-hidden shadow-xl flex flex-col"
+              className="relative w-full max-w-[440px] rounded-[28px] bg-[#070A10] ring-1 ring-white/10 overflow-hidden shadow-[0_24px_60px_-20px_rgba(7,10,16,0.55)] flex flex-col"
             >
               {/* Top Reel Counter & Swipe Controls */}
-              <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent text-xs text-slate-300">
-                <span className="font-display font-semibold text-white tracking-tight">
-                  Reels · {safeIndex + 1}/{videoPosts.length}
+              <div className="flex items-center justify-between px-4 py-3.5 bg-gradient-to-b from-black/85 to-transparent text-xs text-slate-300">
+                <span className="font-display font-semibold text-white tracking-[-0.01em] tabular-nums">
+                  Reels · {safeIndex + 1} / {videoPosts.length}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
@@ -466,7 +466,7 @@ export function ReelsView({
                     disabled={safeIndex === 0}
                     onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
                     aria-label="Previous reel"
-                    className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 disabled:opacity-30 cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white/12 text-white hover:bg-white/22 disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronUp className="w-4 h-4" />
                   </button>
@@ -475,7 +475,7 @@ export function ReelsView({
                     disabled={safeIndex >= videoPosts.length - 1}
                     onClick={() => setActiveIndex((i) => Math.min(videoPosts.length - 1, i + 1))}
                     aria-label="Next reel"
-                    className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 disabled:opacity-30 cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white/12 text-white hover:bg-white/22 disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronDown className="w-4 h-4" />
                   </button>
@@ -502,7 +502,7 @@ export function ReelsView({
                     <button
                       type="button"
                       onClick={() => onOpenAuthor(currentPost.authorId)}
-                      className="rounded-full ring-2 ring-white/80 cursor-pointer"
+                      className="rounded-full ring-2 ring-white/85 cursor-pointer transition-transform active:scale-95"
                       aria-label={`Open ${currentPost.authorName}'s profile`}
                     >
                       <Avatar src={currentPost.authorPhoto} name={currentPost.authorName} size="sm" />
@@ -511,17 +511,19 @@ export function ReelsView({
                     <button
                       type="button"
                       onClick={handleToggleLike}
-                      className="flex flex-col items-center gap-0.5 text-white cursor-pointer"
+                      className="flex flex-col items-center gap-1 text-white cursor-pointer"
                       aria-label="Like reel"
                     >
                       <span
-                        className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-                          liked ? 'bg-rose-500 text-white' : 'bg-white/10 hover:bg-white/20 text-white'
+                        className={`w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-90 ring-1 ring-inset ${
+                          liked
+                            ? 'bg-rose-500 ring-rose-400 text-white shadow-[0_6px_16px_-4px_rgba(244,63,94,0.6)]'
+                            : 'bg-white/12 ring-white/12 hover:bg-white/22 text-white'
                         }`}
                       >
                         <Heart className={`w-5 h-5 ${liked ? 'fill-current' : ''}`} />
                       </span>
-                      <span className="text-[11px] font-medium tabular-nums text-slate-200">
+                      <span className="text-[11px] font-semibold tabular-nums text-slate-200">
                         {formatCompactCount(currentPost.likesCount)}
                       </span>
                     </button>
@@ -529,13 +531,13 @@ export function ReelsView({
                     <button
                       type="button"
                       onClick={() => setCommentsOpen(true)}
-                      className="flex flex-col items-center gap-0.5 text-white cursor-pointer"
+                      className="flex flex-col items-center gap-1 text-white cursor-pointer"
                       aria-label="Open comments"
                     >
-                      <span className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                      <span className="w-11 h-11 rounded-full bg-white/12 ring-1 ring-inset ring-white/12 hover:bg-white/22 flex items-center justify-center transition-all active:scale-90">
                         <MessageCircle className="w-5 h-5" />
                       </span>
-                      <span className="text-[11px] font-medium tabular-nums text-slate-200">
+                      <span className="text-[11px] font-semibold tabular-nums text-slate-200">
                         {formatCompactCount(currentPost.commentsCount)}
                       </span>
                     </button>
@@ -543,26 +545,26 @@ export function ReelsView({
                     <button
                       type="button"
                       onClick={handleShareReel}
-                      className="flex flex-col items-center gap-0.5 text-white cursor-pointer"
+                      className="flex flex-col items-center gap-1 text-white cursor-pointer"
                       aria-label="Share reel"
                     >
-                      <span className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                      <span className="w-11 h-11 rounded-full bg-white/12 ring-1 ring-inset ring-white/12 hover:bg-white/22 flex items-center justify-center transition-all active:scale-90">
                         {copied ? (
                           <Check className="w-5 h-5 text-emerald-400" />
                         ) : (
                           <Share2 className="w-5 h-5" />
                         )}
                       </span>
-                      <span className="text-[11px] font-medium tabular-nums text-slate-200">
+                      <span className="text-[11px] font-semibold tabular-nums text-slate-200">
                         {formatCompactCount(currentPost.sharesCount ?? 0)}
                       </span>
                     </button>
 
                     <div className="flex flex-col items-center gap-0.5 text-slate-300" title="Views">
-                      <span className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center">
+                      <span className="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center">
                         <Eye className="w-4 h-4" />
                       </span>
-                      <span className="text-[10px] tabular-nums">
+                      <span className="text-[10px] font-medium tabular-nums">
                         {formatCompactCount(currentPost.viewsCount ?? 0)}
                       </span>
                     </div>
@@ -573,7 +575,7 @@ export function ReelsView({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Open original video"
-                        className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+                        className="w-9 h-9 rounded-full bg-white/12 ring-1 ring-inset ring-white/12 hover:bg-white/22 flex items-center justify-center text-white transition-colors"
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
@@ -583,7 +585,7 @@ export function ReelsView({
               </div>
 
               {/* Bottom Creator Info + Quick Add Friend */}
-              <div className="px-4 pb-4 pt-2 border-t border-white/10 space-y-2 bg-gradient-to-t from-black to-slate-950/90">
+              <div className="px-4 pb-4 pt-3 border-t border-white/10 space-y-2.5 bg-gradient-to-t from-black via-[#0A0E17] to-[#0A0E17]/95">
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
@@ -591,7 +593,7 @@ export function ReelsView({
                     className="flex items-center gap-2 min-w-0 cursor-pointer text-left"
                   >
                     <div className="min-w-0">
-                      <p className="font-display text-sm font-semibold text-white hover:text-blue-400 inline-flex items-center gap-1 max-w-full">
+                      <p className="font-display text-sm font-semibold text-white hover:text-blue-400 inline-flex items-center gap-1 max-w-full transition-colors">
                         <span className="truncate">{currentPost.authorName}</span>
                         {isAuthorPro && (
                           <BadgeCheck className="w-3.5 h-3.5 text-blue-400 shrink-0" />
@@ -608,7 +610,7 @@ export function ReelsView({
                       type="button"
                       disabled={friendBusy || currentFriendship?.status === 'accepted'}
                       onClick={handleQuickFriendAction}
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer disabled:cursor-default ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-colors cursor-pointer disabled:cursor-default ${
                         currentFriendship?.status === 'accepted'
                           ? 'bg-emerald-500/20 text-emerald-300'
                           : currentFriendship?.status === 'pending' &&
@@ -644,29 +646,30 @@ export function ReelsView({
                 </div>
 
                 {currentPost.text && (
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-3">
+                  <p className="text-xs sm:text-[13.5px] text-slate-200 leading-relaxed line-clamp-3">
                     {currentPost.text}
                   </p>
                 )}
 
                 <p className="text-[11px] text-slate-500 text-center pt-1">
-                  Swipe up / down or use arrows to browse Reels
+                  Swipe up / down or use arrow keys to browse Reels
                 </p>
               </div>
 
               {/* Slide-Up Comments Drawer inside Reels Stage */}
               {commentsOpen && (
-                <div className="absolute inset-0 z-20 flex flex-col justify-end bg-black/70 backdrop-blur-xs">
-                  <div className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-4 space-y-3 max-h-[75%] flex flex-col">
+                <div className="absolute inset-0 z-20 flex flex-col justify-end bg-black/70 backdrop-blur-xs fade-in-soft">
+                  <div className="bg-[#0F141F] border-t border-white/12 rounded-t-3xl p-4 space-y-3 max-h-[75%] flex flex-col sheet-enter">
+                    <div className="w-10 h-1 bg-white/20 rounded-full mx-auto -mt-1" />
                     <div className="flex items-center justify-between">
-                      <h4 className="font-display text-sm font-semibold text-white">
-                        Comments ({currentPost.commentsCount})
+                      <h4 className="font-display text-sm font-semibold text-white tabular-nums">
+                        Comments · {currentPost.commentsCount}
                       </h4>
                       <button
                         type="button"
                         onClick={() => setCommentsOpen(false)}
                         aria-label="Close comments"
-                        className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -686,7 +689,7 @@ export function ReelsView({
                               size="xs"
                               className="mt-0.5"
                             />
-                            <div className="flex-1 min-w-0 bg-slate-800 rounded-xl px-3 py-2">
+                            <div className="flex-1 min-w-0 bg-white/8 rounded-xl px-3 py-2">
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 min-w-0">
                                   <span className="text-xs font-semibold text-white truncate">
@@ -730,13 +733,13 @@ export function ReelsView({
                         onChange={(e) => setCommentText(e.target.value)}
                         maxLength={500}
                         placeholder="Write a comment..."
-                        className="flex-1 min-w-0 h-10 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+                        className="flex-1 min-w-0 h-10 px-3.5 rounded-xl bg-white/8 border border-white/12 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
                       />
                       <button
                         type="submit"
                         disabled={!commentText.trim() || commentBusy}
                         aria-label="Send comment"
-                        className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#2563EB] text-white hover:bg-blue-700 disabled:opacity-40 cursor-pointer shrink-0"
+                        className="btn-primary inline-flex items-center justify-center w-10 h-10 disabled:opacity-40 cursor-pointer shrink-0"
                       >
                         <Send className="w-4 h-4" />
                       </button>
@@ -748,11 +751,16 @@ export function ReelsView({
           </div>
 
           {/* Up Next Queue (Desktop & Tablet) */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E8EBF0] p-4 space-y-2.5">
-            <h3 className="font-display text-sm font-semibold text-[#111827] px-1">
-              Up Next Reels ({videoPosts.length})
-            </h3>
-            <div className="space-y-1.5 max-h-[580px] overflow-y-auto pr-1">
+          <div className="lg:col-span-4 surface-card p-4 space-y-3">
+            <div className="flex items-center justify-between px-1">
+              <h3 className="font-display text-sm font-bold text-[#0B1220]">
+                Up Next Reels
+              </h3>
+              <span className="text-xs font-semibold text-[#838FA1] tabular-nums">
+                {videoPosts.length}
+              </span>
+            </div>
+            <div className="space-y-1 max-h-[580px] overflow-y-auto pr-1">
               {videoPosts.map((item, idx) => (
                 <button
                   key={item.id}
@@ -760,16 +768,22 @@ export function ReelsView({
                   onClick={() => setActiveIndex(idx)}
                   className={`w-full text-left flex items-start gap-3 p-2.5 rounded-xl transition-colors cursor-pointer ${
                     idx === safeIndex
-                      ? 'bg-blue-50 border border-blue-200'
-                      : 'hover:bg-[#F7F8FA] border border-transparent'
+                      ? 'bg-[#EEF4FF] text-[#0B1220]'
+                      : 'hover:bg-[#F3F5F8]'
                   }`}
                 >
                   <Avatar src={item.authorPhoto} name={item.authorName} size="sm" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#111827] truncate">
+                    <p
+                      className={`text-sm truncate ${
+                        idx === safeIndex
+                          ? 'font-semibold text-[#2563EB]'
+                          : 'font-medium text-[#0B1220]'
+                      }`}
+                    >
                       {item.text || `${platformLabel(item.platform)} reel`}
                     </p>
-                    <p className="text-xs text-[#5B6472] mt-0.5 truncate">
+                    <p className="text-xs text-[#64748B] mt-0.5 truncate tabular-nums">
                       {item.authorName} · {platformLabel(item.platform)} ·{' '}
                       {formatCompactCount(item.viewsCount ?? 0)} views
                     </p>

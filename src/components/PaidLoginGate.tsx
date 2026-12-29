@@ -99,19 +99,26 @@ export function PaidLoginGate({ profile, appSettings, onSignOut }: PaidLoginGate
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#E8EBF0] p-6 space-y-5">
+    <div className="min-h-screen bg-[#F3F5F8] flex items-center justify-center p-4">
+      <div className="surface-card w-full max-w-md p-6 space-y-5 sheet-enter">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="font-display text-xl font-bold text-[#111827] tracking-tight">
-              Loopia
-            </span>
-            <h1 className="font-display text-lg font-semibold text-[#111827] mt-2">
+            <div className="inline-flex items-center gap-2">
+              <img
+                src="/pwa-192x192.png"
+                alt="Loopia"
+                className="w-7 h-7 rounded-lg shadow-xs"
+              />
+              <span className="font-display text-xl font-bold text-[#0B1220] tracking-[-0.02em]">
+                Loopia
+              </span>
+            </div>
+            <h1 className="font-display text-lg font-bold tracking-[-0.015em] text-[#0B1220] mt-3">
               Activate Your Account
             </h1>
-            <p className="text-sm text-[#5B6472] mt-1">
+            <p className="text-sm text-[#525E70] mt-1">
               One-time activation fee:{' '}
-              <span className="font-semibold text-[#111827] tabular-nums">
+              <span className="font-semibold text-[#0B1220] tabular-nums">
                 Rs. {appSettings.loginFeeRs}
               </span>
             </p>
@@ -119,32 +126,32 @@ export function PaidLoginGate({ profile, appSettings, onSignOut }: PaidLoginGate
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E8EBF0] text-xs font-medium text-[#5B6472] hover:text-rose-600 cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#E5E9F0] text-xs font-semibold text-[#525E70] hover:text-rose-600 hover:border-rose-200 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out
           </button>
         </div>
 
-        <div className="rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] p-4 text-xs space-y-2">
+        <div className="rounded-xl bg-[#F6F8FB] border border-[#EEF1F6] p-4 text-xs space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#111827]">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B1220]">
               <Wallet className="w-4 h-4 text-[#2563EB]" />
               JazzCash Details
             </span>
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white border border-[#E8EBF0] text-[11px] font-medium cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#E5E9F0] text-[11px] font-semibold text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+              {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3 text-[#525E70]" />}
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
-          <p className="text-sm font-semibold text-[#111827] tabular-nums">
+          <p className="text-sm font-bold text-[#0B1220] tabular-nums">
             {appSettings.jazzCashNumber} — {appSettings.jazzCashName}
           </p>
-          <p className="text-[#5B6472]">
+          <p className="text-[#525E70] leading-relaxed">
             Send Rs. {appSettings.loginFeeRs}, then submit your TID below. Admin will approve your account shortly.
           </p>
         </div>
@@ -163,7 +170,7 @@ export function PaidLoginGate({ profile, appSettings, onSignOut }: PaidLoginGate
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#5B6472] mb-1">
+              <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                 JazzCash Transaction ID (TID)
               </label>
               <input
@@ -172,11 +179,11 @@ export function PaidLoginGate({ profile, appSettings, onSignOut }: PaidLoginGate
                 onChange={(e) => setTid(e.target.value)}
                 maxLength={40}
                 placeholder="e.g., 1234567890"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                className="input-pro w-full h-11 px-3.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5B6472] mb-1">
+              <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                 Sender JazzCash number
               </label>
               <input
@@ -186,14 +193,14 @@ export function PaidLoginGate({ profile, appSettings, onSignOut }: PaidLoginGate
                 onChange={(e) => setSenderNumber(e.target.value)}
                 maxLength={20}
                 placeholder="03XX-XXXXXXX"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                className="input-pro w-full h-11 px-3.5 text-sm"
               />
             </div>
-            {error && <p className="text-xs text-rose-600">{error}</p>}
+            {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full h-11 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+              className="btn-primary w-full h-11 text-sm disabled:opacity-50 cursor-pointer"
             >
               {submitting ? 'Submitting...' : 'Submit Payment for Approval'}
             </button>
@@ -207,7 +214,7 @@ export function PaidLoginGate({ profile, appSettings, onSignOut }: PaidLoginGate
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors"
         >
           <MessageCircle className="w-4 h-4" />
           Send Screenshot on WhatsApp ({appSettings.whatsappNumber})

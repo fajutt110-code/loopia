@@ -184,14 +184,14 @@ export function ProPromotionSection({
   );
 
   return (
-    <section className="bg-white rounded-2xl border border-[#E8EBF0] p-5 space-y-5">
+    <section className="surface-card p-5 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-base font-semibold text-[#111827] flex items-center gap-2">
+          <h3 className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220] flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#2563EB]" />
             Pro &amp; Channel Promotion
           </h3>
-          <p className="text-xs text-[#5B6472] mt-0.5">
+          <p className="text-xs text-[#525E70] mt-0.5 leading-relaxed">
             {proActive
               ? `Creator Pro active until ${proExpiryText}. Enjoy verified badge and higher limits.`
               : appSettings.paidLoginEnabled
@@ -204,7 +204,7 @@ export function ProPromotionSection({
           href={whatsappSupportUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700 hover:bg-emerald-100 transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors whitespace-nowrap"
         >
           <MessageCircle className="w-3.5 h-3.5" />
           WhatsApp Support
@@ -212,15 +212,17 @@ export function ProPromotionSection({
       </div>
 
       {/* JazzCash Payment Info Strip */}
-      <div className="rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="rounded-xl bg-[#F6F8FB] border border-[#EEF1F6] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2.5 min-w-0">
-          <Wallet className="w-4 h-4 text-[#2563EB] shrink-0" />
+          <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] text-[#2563EB] flex items-center justify-center shrink-0">
+            <Wallet className="w-4 h-4" />
+          </div>
           <div className="min-w-0">
-            <p className="text-[#111827] font-semibold">
+            <p className="text-[#0B1220] font-semibold">
               JazzCash: <span className="tabular-nums">{appSettings.jazzCashNumber}</span>
-              <span className="font-normal text-[#5B6472]"> · {appSettings.jazzCashName}</span>
+              <span className="font-normal text-[#525E70]"> · {appSettings.jazzCashName}</span>
             </p>
-            <p className="text-[#64748B]">
+            <p className="text-[#838FA1]">
               WhatsApp screenshot/help: <span className="tabular-nums">{appSettings.whatsappNumber}</span>
             </p>
           </div>
@@ -228,15 +230,15 @@ export function ProPromotionSection({
         <button
           type="button"
           onClick={handleCopyNumber}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#E8EBF0] text-xs font-medium text-[#374151] hover:bg-slate-50 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E5E9F0] text-xs font-semibold text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
         >
-          {copiedJC ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+          {copiedJC ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#525E70]" />}
           {copiedJC ? 'Copied' : 'Copy Number'}
         </button>
       </div>
 
       {successMsg && (
-        <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 fade-in-soft">
           <Check className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -244,19 +246,19 @@ export function ProPromotionSection({
 
       {/* Plans Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div className="rounded-xl border border-[#E8EBF0] p-4 flex flex-col justify-between gap-4">
-          <div className="space-y-2">
+        <div className="rounded-2xl bg-gradient-to-b from-[#F4F8FF] to-white border border-[#2563EB]/25 p-4 flex flex-col justify-between gap-4 shadow-[0_2px_12px_-6px_rgba(37,99,235,0.18)]">
+          <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-sm font-display font-semibold text-[#111827]">
+              <span className="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#0B1220]">
                 <BadgeCheck className="w-4 h-4 text-[#2563EB]" />
                 Creator Pro
               </span>
-              <span className="font-display text-sm font-bold text-[#111827] tabular-nums">
+              <span className="font-display text-sm font-bold text-[#0B1220] tabular-nums">
                 Rs. {appSettings.proFeeRs}
-                <span className="text-[11px] font-normal text-[#64748B]">/{appSettings.proDays}d</span>
+                <span className="text-[11px] font-medium text-[#838FA1]">/{appSettings.proDays}d</span>
               </span>
             </div>
-            <ul className="text-xs text-[#5B6472] space-y-1 leading-relaxed">
+            <ul className="text-xs text-[#525E70] space-y-1.5 leading-relaxed">
               <li>Verified blue tick on profile &amp; posts</li>
               <li>10 posts/day on profile &amp; pages (up from 2)</li>
               <li>3 pages &amp; 5 groups per profile</li>
@@ -266,25 +268,25 @@ export function ProPromotionSection({
           <button
             type="button"
             onClick={() => openPlanModal('creator_pro')}
-            className="w-full py-2.5 rounded-xl bg-[#2563EB] text-white text-xs font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
+            className="btn-primary w-full py-2.5 text-xs cursor-pointer"
           >
             {proActive ? 'Extend Creator Pro' : `Get Creator Pro — Rs. ${appSettings.proFeeRs}`}
           </button>
         </div>
 
-        <div className="rounded-xl border border-[#E8EBF0] p-4 flex flex-col justify-between gap-4">
-          <div className="space-y-2">
+        <div className="rounded-2xl bg-white border border-[#E5E9F0] p-4 flex flex-col justify-between gap-4">
+          <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-sm font-display font-semibold text-[#111827]">
+              <span className="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#0B1220]">
                 <Megaphone className="w-4 h-4 text-amber-600" />
                 Featured Post
               </span>
-              <span className="font-display text-sm font-bold text-[#111827] tabular-nums">
+              <span className="font-display text-sm font-bold text-[#0B1220] tabular-nums">
                 Rs. {appSettings.featuredFeeRs}
-                <span className="text-[11px] font-normal text-[#64748B]">/{appSettings.featuredDays}d</span>
+                <span className="text-[11px] font-medium text-[#838FA1]">/{appSettings.featuredDays}d</span>
               </span>
             </div>
-            <ul className="text-xs text-[#5B6472] space-y-1 leading-relaxed">
+            <ul className="text-xs text-[#525E70] space-y-1.5 leading-relaxed">
               <li>Pinned at the top of the public feed</li>
               <li>Highlighted Featured label for {appSettings.featuredDays} days</li>
               <li>Best for promoting YouTube, TikTok &amp; Instagram links</li>
@@ -295,7 +297,7 @@ export function ProPromotionSection({
             type="button"
             onClick={() => openPlanModal('featured_post')}
             disabled={userPosts.length === 0}
-            className="w-full py-2.5 rounded-xl bg-[#111827] text-white text-xs font-semibold hover:bg-slate-800 disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="btn-ink w-full py-2.5 text-xs disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none disabled:cursor-not-allowed cursor-pointer"
           >
             {userPosts.length === 0
               ? 'Publish a Post First'
@@ -305,9 +307,9 @@ export function ProPromotionSection({
       </div>
 
       {/* Pricing Transparency Note */}
-      <p className="text-[11px] text-[#64748B]">
+      <p className="text-[11px] text-[#838FA1] leading-relaxed">
         Login status:{' '}
-        <span className="font-medium text-[#374151]">
+        <span className="font-semibold text-[#525E70]">
           {appSettings.paidLoginEnabled
             ? `Paid Activation (Rs. ${appSettings.loginFeeRs} one-time)`
             : 'Free Login (Early Community Offer)'}
@@ -317,28 +319,28 @@ export function ProPromotionSection({
 
       {/* User's Payment Requests History */}
       {myRequests.length > 0 && (
-        <div className="pt-4 border-t border-[#F1F5F9] space-y-2">
-          <h4 className="font-display text-xs font-semibold text-[#111827]">
+        <div className="pt-4 border-t border-[#EEF1F6] space-y-2">
+          <h4 className="font-display text-xs font-bold tracking-[-0.01em] text-[#0B1220]">
             My Payment Requests
           </h4>
-          <div className="divide-y divide-[#F1F5F9]">
+          <div className="divide-y divide-[#EEF1F6]">
             {myRequests.slice(0, 5).map((req) => (
               <div
                 key={req.id}
                 className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0">
-                  <p className="font-medium text-[#111827]">
+                  <p className="font-semibold text-[#0B1220]">
                     {PLAN_LABELS[req.plan]} ·{' '}
                     <span className="tabular-nums">Rs. {req.amountRs}</span>
                   </p>
-                  <p className="text-[#64748B] truncate">
+                  <p className="text-[#838FA1] truncate">
                     TID: {req.tid} · {formatRelativeTime(req.createdAt)}
                     {req.adminNote ? ` · ${req.adminNote}` : ''}
                   </p>
                 </div>
                 <span
-                  className={`inline-flex items-center gap-1 font-medium capitalize ${
+                  className={`inline-flex items-center gap-1 font-semibold capitalize ${
                     req.status === 'approved'
                       ? 'text-emerald-700'
                       : req.status === 'rejected'
@@ -360,17 +362,18 @@ export function ProPromotionSection({
       {/* Submit Payment Request Modal */}
       {modalPlan && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1220]/55 backdrop-blur-sm p-0 sm:p-4 fade-in-soft"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E8EBF0] max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8EBF0]">
+          <div className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E9F0] max-h-[90vh] flex flex-col overflow-hidden shadow-2xl sheet-enter">
+            <div className="w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5 sm:hidden" />
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#EEF1F6]">
               <div>
-                <h3 className="font-display text-base font-semibold text-[#111827]">
+                <h3 className="font-display text-base font-bold tracking-[-0.015em] text-[#0B1220]">
                   {PLAN_LABELS[modalPlan]}
                 </h3>
-                <p className="text-xs text-[#5B6472] tabular-nums">
+                <p className="text-xs text-[#525E70] tabular-nums">
                   Amount: Rs.{' '}
                   {modalPlan === 'creator_pro' ? appSettings.proFeeRs : appSettings.featuredFeeRs}
                 </p>
@@ -378,36 +381,36 @@ export function ProPromotionSection({
               <button
                 type="button"
                 onClick={() => setModalPlan(null)}
-                className="p-2 rounded-lg text-[#64748B] hover:bg-[#F3F4F6] cursor-pointer"
+                className="p-2 rounded-xl text-[#838FA1] hover:text-[#0B1220] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="overflow-y-auto p-5 space-y-4">
-              <div className="rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] p-3.5 text-xs space-y-1">
-                <p className="font-semibold text-[#111827]">
+              <div className="rounded-xl bg-[#F6F8FB] border border-[#EEF1F6] p-3.5 text-xs space-y-1">
+                <p className="font-semibold text-[#0B1220]">
                   Send Rs.{' '}
                   {modalPlan === 'creator_pro' ? appSettings.proFeeRs : appSettings.featuredFeeRs}{' '}
                   to JazzCash:
                 </p>
-                <p className="text-[#374151] tabular-nums">
-                  Number: <span className="font-semibold">{appSettings.jazzCashNumber}</span>
+                <p className="text-[#525E70] tabular-nums">
+                  Number: <span className="font-semibold text-[#0B1220]">{appSettings.jazzCashNumber}</span>
                 </p>
-                <p className="text-[#374151]">
-                  Name: <span className="font-semibold">{appSettings.jazzCashName}</span>
+                <p className="text-[#525E70]">
+                  Name: <span className="font-semibold text-[#0B1220]">{appSettings.jazzCashName}</span>
                 </p>
               </div>
 
               {modalPlan === 'featured_post' && (
                 <div>
-                  <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                     Select post to promote ({appSettings.featuredDays} days)
                   </label>
                   <select
                     value={targetPostId}
                     onChange={(e) => setTargetPostId(e.target.value)}
-                    className="w-full h-11 px-3 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="input-pro w-full h-11 px-3 text-sm"
                   >
                     {userPosts.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -419,7 +422,7 @@ export function ProPromotionSection({
               )}
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   JazzCash Transaction ID (TID)
                 </label>
                 <input
@@ -428,12 +431,12 @@ export function ProPromotionSection({
                   onChange={(e) => setTid(e.target.value)}
                   maxLength={40}
                   placeholder="e.g., 1234567890"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-11 px-3.5 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
+                <label className="block text-xs font-semibold text-[#525E70] mb-1.5">
                   Your JazzCash sender number
                 </label>
                 <input
@@ -443,13 +446,13 @@ export function ProPromotionSection({
                   onChange={(e) => setSenderNumber(e.target.value)}
                   maxLength={20}
                   placeholder="03XX-XXXXXXX"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white"
+                  className="input-pro w-full h-11 px-3.5 text-sm"
                 />
               </div>
 
-              {error && <p className="text-xs text-rose-600">{error}</p>}
+              {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EEF1F6]">
                 <a
                   href={buildWhatsAppLink(
                     appSettings.whatsappNumber,
@@ -457,7 +460,7 @@ export function ProPromotionSection({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   Send screenshot on WhatsApp
@@ -467,14 +470,14 @@ export function ProPromotionSection({
                   <button
                     type="button"
                     onClick={() => setModalPlan(null)}
-                    className="px-4 py-2 rounded-xl text-sm text-[#5B6472] hover:bg-[#F3F4F6] cursor-pointer"
+                    className="px-4 py-2 rounded-xl text-sm font-semibold text-[#525E70] hover:bg-[#F3F5F8] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-5 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+                    className="btn-primary px-5 py-2 text-sm disabled:opacity-50 cursor-pointer"
                   >
                     {submitting ? 'Sending...' : 'Submit TID'}
                   </button>
