@@ -84,7 +84,133 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 
 type FeedFilter = 'all' | 'video_link' | 'poster' | 'youtube' | 'tiktok' | 'instagram';
 
+type NavSnapshot = {
+  tab: NavTab;
+  groupId: string | null;
+  pageId: string | null;
+  profileId: string | null;
+  conversationId: string | null;
+};
+
+const NAV_STORAGE_KEY = 'loopia_nav_state';
+const FEED_PREFS_STORAGE_KEY = 'loopia_feed_prefs';
+const VALID_TABS: readonly NavTab[] = ['feed', 'reels', 'groups', 'pages', 'chat', 'profile', 'admin'];
+const VALID_FEED_FILTERS: readonly FeedFilter[] = ['all', 'video_link', 'poster', 'youtube', 'tiktok', 'instagram'];
+const VALID_SORT_MODES: readonly FeedSortMode[] = ['for_you', 'latest'];
+
+const DEFAULT_NAV_SNAPSHOT: NavSnapshot = {
+  tab: 'feed',
+  groupId: null,
+  pageId: null,
+  profileId: null,
+  conversationId: null,
+};
+
+function sanitizeNavId(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > 120) return null;
+  return /^[A-Za-z0-9_-]+$/.test(trimmed) ? trimmed : null;
+}
+
+function normalizeNavSnapshot(raw: unknown): NavSnapshot {
+  if (!raw || typeof raw !== 'object') return DEFAULT_NAV_SNAPSHOT;
+  const candidate = raw as Partial<NavSnapshot>;
+  const tab = VALID_TABS.includes(candidate.tab as NavTab)
+    ? (candidate.tab as NavTab)
+    : 'feed';
+  return {
+    tab,
+    groupId: sanitizeNavId(candidate.groupId),
+    pageId: sanitizeNavId(candidate.pageId),
+    profileId: sanitizeNavId(candidate.profileId),
+    conversationId: sanitizeNavId(candidate.conversationId),
+  };
+}
+
+function parseNavHash(hash: string): NavSnapshot | null {
+  const clean = hash.replace(/^#\/?/, '').trim();
+  if (!clean) return null;
+  const parts = clean.split('/').filter(Boolean);
+  const first = parts[0] as NavTab;
+  if (!VALID_TABS.includes(first)) return null;
+  const second = parts[1] ? sanitizeNavId(decodeURIComponent(parts[1])) : null;
+  return {
+    tab: first,
+    groupId: first === 'groups' ? second : null,
+    pageId: first === 'pages' ? second : null,
+    profileId: first === 'profile' ? second : null,
+    conversationId: first === 'chat' ? second : null,
+  };
+}
+
+function buildNavHash(snap: NavSnapshot): string {
+  if (snap.tab === 'groups' && snap.groupId) return `#/groups/${encodeURIComponent(snap.groupId)}`;
+  if (snap.tab === 'pages' && snap.pageId) return `#/pages/${encodeURIComponent(snap.pageId)}`;
+  if (snap.tab === 'profile' && snap.profileId) return `#/profile/${encodeURIComponent(snap.profileId)}`;
+  if (snap.tab === 'chat' && snap.conversationId) return `#/chat/${encodeURIComponent(snap.conversationId)}`;
+  if (snap.tab === 'feed') return '#/feed';
+  return `#/${snap.tab}`;
+}
+
+function readInitialNavSnapshot(): NavSnapshot {
+  try {
+    const fromHash = parseNavHash(window.location.hash);
+    if (fromHash) return fromHash;
+  } catch {
+    // ignore
+  }
+  try {
+    const histState = window.history.state as { loopiaNav?: unknown } | null;
+    if (histState?.loopiaNav) return normalizeNavSnapshot(histState.loopiaNav);
+  } catch {
+    // ignore
+  }
+  try {
+    const saved = window.sessionStorage.getItem(NAV_STORAGE_KEY);
+    if (saved) return normalizeNavSnapshot(JSON.parse(saved));
+  } catch {
+    // ignore
+  }
+  return DEFAULT_NAV_SNAPSHOT;
+}
+
+function persistNavSnapshot(snap: NavSnapshot) {
+  try {
+    window.sessionStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(snap));
+  } catch {
+    // ignore
+  }
+}
+
+function readInitialFeedPrefs(): { filter: FeedFilter; sort: FeedSortMode } {
+  try {
+    const raw = window.sessionStorage.getItem(FEED_PREFS_STORAGE_KEY);
+    if (!raw) return { filter: 'all', sort: 'for_you' };
+    const parsed = JSON.parse(raw) as { filter?: FeedFilter; sort?: FeedSortMode };
+    return {
+      filter: VALID_FEED_FILTERS.includes(parsed.filter as FeedFilter)
+        ? (parsed.filter as FeedFilter)
+        : 'all',
+      sort: VALID_SORT_MODES.includes(parsed.sort as FeedSortMode)
+        ? (parsed.sort as FeedSortMode)
+        : 'for_you',
+    };
+  } catch {
+    return { filter: 'all', sort: 'for_you' };
+  }
+}
+
 export default function App() {
+  const initialNavRef = useRef<NavSnapshot | null>(null);
+  if (initialNavRef.current === null) {
+    initialNavRef.current = readInitialNavSnapshot();
+  }
+  const initialFeedPrefsRef = useRef<{ filter: FeedFilter; sort: FeedSortMode } | null>(null);
+  if (initialFeedPrefsRef.current === null) {
+    initialFeedPrefsRef.current = readInitialFeedPrefs();
+  }
+
   const [authReady, setAuthReady] = useState(false);
   const [authEmail, setAuthEmail] = useState('');
   const [authEmailVerified, setAuthEmailVerified] = useState(false);
@@ -97,9 +223,9 @@ export default function App() {
   const [entitlementLoaded, setEntitlementLoaded] = useState(false);
   const [proUserIds, setProUserIds] = useState<Set<string>>(new Set());
 
-  const [activeTab, setActiveTab] = useState<NavTab>('feed');
-  const [feedFilter, setFeedFilter] = useState<FeedFilter>('all');
-  const [feedSortMode, setFeedSortMode] = useState<FeedSortMode>('for_you');
+  const [activeTab, setActiveTab] = useState<NavTab>(initialNavRef.current.tab);
+  const [feedFilter, setFeedFilter] = useState<FeedFilter>(initialFeedPrefsRef.current.filter);
+  const [feedSortMode, setFeedSortMode] = useState<FeedSortMode>(initialFeedPrefsRef.current.sort);
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
@@ -110,10 +236,10 @@ export default function App() {
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [seeding, setSeeding] = useState(false);
 
-  const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
-  const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
-  const [viewedProfileId, setViewedProfileId] = useState<string | null>(null);
-  const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
+  const [selectedGroupId, setSelectedGroupId] = useState<string | null>(initialNavRef.current.groupId);
+  const [selectedPageId, setSelectedPageId] = useState<string | null>(initialNavRef.current.pageId);
+  const [viewedProfileId, setViewedProfileId] = useState<string | null>(initialNavRef.current.profileId);
+  const [activeConversationId, setActiveConversationId] = useState<string | null>(initialNavRef.current.conversationId);
 
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [rulesModalOpen, setRulesModalOpen] = useState(false);
@@ -125,17 +251,21 @@ export default function App() {
     { type: SpaceType; id: string; name: string } | undefined
   >(undefined);
 
-  type NavSnapshot = {
-    tab: NavTab;
-    groupId: string | null;
-    pageId: string | null;
-    profileId: string | null;
-    conversationId: string | null;
-  };
   const isPoppingRef = useRef(false);
   const hasSeededHistoryRef = useRef(false);
   const lastSnapKeyRef = useRef('');
   const historyStackRef = useRef<NavSnapshot[]>([]);
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(
+        FEED_PREFS_STORAGE_KEY,
+        JSON.stringify({ filter: feedFilter, sort: feedSortMode })
+      );
+    } catch {
+      // ignore
+    }
+  }, [feedFilter, feedSortMode]);
 
   useEffect(() => {
     if (!profile) {
@@ -152,13 +282,16 @@ export default function App() {
       conversationId: activeConversationId,
     };
     const key = JSON.stringify(snap);
+    const nextHash = buildNavHash(snap);
+
+    persistNavSnapshot(snap);
 
     if (!hasSeededHistoryRef.current) {
       hasSeededHistoryRef.current = true;
       lastSnapKeyRef.current = key;
       historyStackRef.current = [snap];
       try {
-        window.history.replaceState({ loopiaNav: snap }, '');
+        window.history.replaceState({ loopiaNav: snap }, '', nextHash);
       } catch {
         // Ignore history restrictions in sandboxed frames
       }
@@ -178,7 +311,7 @@ export default function App() {
       historyStackRef.current.shift();
     }
     try {
-      window.history.pushState({ loopiaNav: snap }, '');
+      window.history.pushState({ loopiaNav: snap }, '', nextHash);
     } catch {
       // Ignore history restrictions in sandboxed frames
     }
@@ -186,20 +319,17 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = (event: PopStateEvent) => {
-      const state = event.state as { loopiaNav?: NavSnapshot } | null;
-      const target: NavSnapshot = state?.loopiaNav || {
-        tab: 'feed',
-        groupId: null,
-        pageId: null,
-        profileId: null,
-        conversationId: null,
-      };
+      const state = event.state as { loopiaNav?: unknown } | null;
+      const target: NavSnapshot = state?.loopiaNav
+        ? normalizeNavSnapshot(state.loopiaNav)
+        : parseNavHash(window.location.hash) || DEFAULT_NAV_SNAPSHOT;
       if (historyStackRef.current.length > 1) {
         historyStackRef.current.pop();
       } else {
         historyStackRef.current = [target];
       }
       isPoppingRef.current = true;
+      persistNavSnapshot(target);
       setCreateModalOpen(false);
       setRulesModalOpen(false);
       setActiveTab(target.tab);
@@ -542,6 +672,13 @@ export default function App() {
   );
 
   const isAdmin = authEmailVerified && authEmail === ADMIN_EMAIL;
+
+  useEffect(() => {
+    if (authReady && profile && activeTab === 'admin' && !isAdmin) {
+      setActiveTab('feed');
+    }
+  }, [authReady, profile, activeTab, isAdmin]);
+
   const isCurrentUserPro = isProActive(myEntitlement);
   const effectiveLimits = getEffectiveLimits(isCurrentUserPro);
 
@@ -577,7 +714,16 @@ export default function App() {
 
   const handleSignOut = async () => {
     await signOutUser();
+    try {
+      window.sessionStorage.removeItem(NAV_STORAGE_KEY);
+      window.sessionStorage.removeItem(FEED_PREFS_STORAGE_KEY);
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    } catch {
+      // ignore
+    }
     setActiveTab('feed');
+    setFeedFilter('all');
+    setFeedSortMode('for_you');
     setSelectedGroupId(null);
     setSelectedPageId(null);
     setViewedProfileId(null);
