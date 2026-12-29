@@ -1,7 +1,13 @@
-import { useState } from 'react';
-import { ExternalLink, Play, Video, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ExternalLink, Loader2, Play, Video, ArrowUpRight } from 'lucide-react';
 import type { VideoPlatform } from '../types';
-import { parseSocialVideoLink, platformLabel } from '../utils/videoLinks';
+import {
+  buildTikTokEmbedUrl,
+  isTikTokShortLink,
+  parseSocialVideoLink,
+  platformLabel,
+  resolveTikTokShortLink,
+} from '../utils/videoLinks';
 
 interface VideoEmbedCardProps {
   platform: VideoPlatform;
@@ -24,7 +30,7 @@ const PLATFORM_STYLES: Record<
   tiktok: {
     bg: 'from-[#09090B] via-[#18181B] to-[#0F172A]',
     accent: 'text-slate-200',
-    hint: 'Open creator profile or video on TikTok',
+    hint: 'Watch inline or open video on TikTok',
   },
   instagram: {
     bg: 'from-[#3B0764] via-[#831843] to-[#9A3412]',
@@ -36,17 +42,73 @@ const PLATFORM_STYLES: Record<
 export function VideoEmbedCard({
   platform,
   videoUrl,
+  videoId,
   promoHandle,
   autoplay = false,
   dark = false,
 }: VideoEmbedCardProps) {
   const [activated, setActivated] = useState(autoplay);
   const [thumbFailed, setThumbFailed] = useState(false);
+  const [resolvedTikTok, setResolvedTikTok] = useState<{
+    videoId: string;
+    embedUrl: string;
+    videoUrl: string;
+    promoHandle: string;
+  } | null>(null);
+  const [resolving, setResolving] = useState(false);
+  const [resolveFailed, setResolveFailed] = useState(false);
 
   const parsed = parseSocialVideoLink(videoUrl);
-  const safeUrl = parsed.isValid ? parsed.videoUrl : '';
+  const safeUrl = resolvedTikTok?.videoUrl || (parsed.isValid ? parsed.videoUrl : '');
   const activePlatform: VideoPlatform =
     platform !== 'none' ? platform : parsed.platform;
+
+  const directVideoId =
+    resolvedTikTok?.videoId ||
+    parsed.videoId ||
+    (activePlatform === 'tiktok' && videoId && /^\d{6,25}$/.test(videoId) ? videoId : '');
+
+  const embedUrl =
+    resolvedTikTok?.embedUrl ||
+    parsed.embedUrl ||
+    (activePlatform === 'tiktok' && directVideoId
+      ? buildTikTokEmbedUrl(directVideoId)
+      : null);
+
+  const needsTikTokResolve =
+    activePlatform === 'tiktok' && !embedUrl && isTikTokShortLink(videoUrl);
+
+  useEffect(() => {
+    setResolvedTikTok(null);
+    setResolveFailed(false);
+    setResolving(false);
+    setActivated(autoplay);
+  }, [videoUrl, autoplay]);
+
+  // Auto-resolve short TikTok share links (vt.tiktok.com / vm.tiktok.com)
+  // so existing posts also play inline right inside Loopia.
+  useEffect(() => {
+    if (!needsTikTokResolve || resolveFailed) return;
+    let active = true;
+    setResolving(true);
+    resolveTikTokShortLink(videoUrl).then((res) => {
+      if (!active) return;
+      setResolving(false);
+      if (res?.videoId && res.embedUrl) {
+        setResolvedTikTok({
+          videoId: res.videoId,
+          embedUrl: res.embedUrl,
+          videoUrl: res.videoUrl,
+          promoHandle: res.promoHandle,
+        });
+      } else {
+        setResolveFailed(true);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [needsTikTokResolve, resolveFailed, videoUrl]);
 
   if (!safeUrl || activePlatform === 'none') {
     return null;
@@ -54,31 +116,70 @@ export function VideoEmbedCard({
 
   const label = platformLabel(activePlatform);
   const style = PLATFORM_STYLES[activePlatform];
-  const displayHandle = (promoHandle || parsed.promoHandle || '').trim();
-  const canInlineEmbed = Boolean(parsed.embedUrl);
-  const isVerticalEmbed = activePlatform === 'tiktok' || activePlatform === 'instagram';
+  const displayHandle = (
+    promoHandle ||
+    resolvedTikTok?.promoHandle ||
+    parsed.promoHandle ||
+    ''
+  ).trim();
+  const canInlineEmbed = Boolean(embedUrl);
+  const isTikTok = activePlatform === 'tiktok';
+  const isInstagram = activePlatform === 'instagram';
 
-  if (activated && parsed.embedUrl) {
+  const handlePlayTikTokShort = async () => {
+    if (embedUrl) {
+      setActivated(true);
+      return;
+    }
+    setResolving(true);
+    setResolveFailed(false);
+    const res = await resolveTikTokShortLink(videoUrl);
+    setResolving(false);
+    if (res?.videoId && res.embedUrl) {
+      setResolvedTikTok({
+        videoId: res.videoId,
+        embedUrl: res.embedUrl,
+        videoUrl: res.videoUrl,
+        promoHandle: res.promoHandle,
+      });
+      setActivated(true);
+    } else {
+      setResolveFailed(true);
+    }
+  };
+
+  if (activated && embedUrl) {
     return (
-      <div className={`w-full overflow-hidden rounded-xl border ${dark ? 'border-slate-700 bg-black' : 'border-[#E8EBF0] bg-black'}`}>
+      <div
+        className={`w-full overflow-hidden rounded-xl border ${
+          dark ? 'border-slate-700 bg-black' : 'border-[#E8EBF0] bg-black'
+        }`}
+      >
         <div
           className={`relative w-full ${
-            isVerticalEmbed ? 'aspect-[9/12] max-h-[540px] mx-auto bg-white' : 'aspect-video'
+            isTikTok
+              ? 'aspect-[9/16] max-h-[580px] max-w-[360px] mx-auto bg-black'
+              : isInstagram
+                ? 'aspect-[9/12] max-h-[540px] mx-auto bg-white'
+                : 'aspect-video'
           }`}
         >
           <iframe
-            src={parsed.embedUrl}
+            src={embedUrl}
             title={`${label} video embed`}
             loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
             allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
             sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
             className="w-full h-full border-0"
           />
         </div>
         <div
           className={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs ${
-            dark ? 'bg-slate-900 text-slate-300' : 'bg-[#F8FAFC] text-[#5B6472] border-t border-[#E8EBF0]'
+            dark
+              ? 'bg-slate-900 text-slate-300'
+              : 'bg-[#F8FAFC] text-[#5B6472] border-t border-[#E8EBF0]'
           }`}
         >
           <span className="truncate">
@@ -152,6 +253,24 @@ export function VideoEmbedCard({
               <Play className="w-4 h-4 fill-current" />
               Play {label} Video
             </button>
+          ) : needsTikTokResolve && resolving ? (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white/90 text-[#111827] text-sm font-semibold shadow-sm"
+            >
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Loading TikTok Player...
+            </button>
+          ) : needsTikTokResolve && !resolveFailed ? (
+            <button
+              type="button"
+              onClick={handlePlayTikTokShort}
+              className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-[#111827] text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              Play TikTok Video
+            </button>
           ) : (
             <a
               href={safeUrl}
@@ -164,7 +283,9 @@ export function VideoEmbedCard({
             </a>
           )}
           <p className="text-xs text-white/80 leading-snug max-w-md">
-            {style.hint}
+            {resolveFailed && needsTikTokResolve
+              ? 'This short TikTok link opens on TikTok. Paste a full tiktok.com/@user/video/... link to play inside Loopia.'
+              : style.hint}
           </p>
         </div>
       </div>

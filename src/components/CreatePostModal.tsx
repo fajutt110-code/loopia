@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   collection,
   doc,
@@ -25,8 +25,10 @@ import {
 } from '../utils/limits';
 import { checkContentModeration } from '../utils/moderation';
 import {
+  isTikTokShortLink,
   parseSocialVideoLink,
   platformLabel,
+  resolveTikTokShortLink,
   sanitizeOptionalMediaUrl,
 } from '../utils/videoLinks';
 import { VideoEmbedCard } from './VideoEmbedCard';
@@ -82,10 +84,41 @@ export function CreatePostModal({
   );
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [resolvedTikTok, setResolvedTikTok] = useState<ReturnType<typeof parseSocialVideoLink> | null>(null);
+  const [resolvingShort, setResolvingShort] = useState(false);
+
+  const rawParsedVideo = parseSocialVideoLink(videoUrlInput);
+  const parsedVideo =
+    resolvedTikTok && resolvedTikTok.videoId ? resolvedTikTok : rawParsedVideo;
+
+  useEffect(() => {
+    if (!open || postType !== 'video_link') {
+      setResolvedTikTok(null);
+      setResolvingShort(false);
+      return;
+    }
+    if (!rawParsedVideo.isValid || rawParsedVideo.videoId || !isTikTokShortLink(videoUrlInput)) {
+      setResolvedTikTok(null);
+      setResolvingShort(false);
+      return;
+    }
+    let active = true;
+    setResolvingShort(true);
+    const timer = window.setTimeout(() => {
+      resolveTikTokShortLink(videoUrlInput).then((res) => {
+        if (!active) return;
+        setResolvingShort(false);
+        setResolvedTikTok(res);
+      });
+    }, 350);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [open, postType, videoUrlInput, rawParsedVideo.isValid, rawParsedVideo.videoId]);
 
   if (!open) return null;
 
-  const parsedVideo = parseSocialVideoLink(videoUrlInput);
   const selectedTheme = POSTER_THEME_CLASSES[posterTheme] || POSTER_THEME_CLASSES.cobalt;
   const safePreviewImage = sanitizeOptionalMediaUrl(posterImageUrl);
   const normalizedLimits = normalizeUserLimits(currentProfile.uid, userLimits);
@@ -160,6 +193,19 @@ export function CreatePostModal({
     const space = resolveSpace();
     setSubmitting(true);
 
+    let effectiveVideo = parsedVideo;
+    if (
+      postType === 'video_link' &&
+      effectiveVideo.platform === 'tiktok' &&
+      !effectiveVideo.videoId &&
+      isTikTokShortLink(videoUrlInput)
+    ) {
+      const resolved = await resolveTikTokShortLink(videoUrlInput);
+      if (resolved?.videoId) {
+        effectiveVideo = resolved;
+      }
+    }
+
     try {
       const postRef = doc(collection(db, 'posts'));
       const batch = writeBatch(db);
@@ -216,12 +262,12 @@ export function CreatePostModal({
           text: cleanText,
           posterTheme: postType === 'poster' ? posterTheme : 'none',
           posterImageUrl: postType === 'poster' ? cleanImage : '',
-          platform: postType === 'video_link' ? parsedVideo.platform : 'none',
-          videoUrl: postType === 'video_link' ? parsedVideo.videoUrl : '',
-          videoId: postType === 'video_link' ? parsedVideo.videoId : '',
+          platform: postType === 'video_link' ? effectiveVideo.platform : 'none',
+          videoUrl: postType === 'video_link' ? effectiveVideo.videoUrl : '',
+          videoId: postType === 'video_link' ? effectiveVideo.videoId : '',
           promoHandle:
             postType === 'video_link'
-              ? cleanPromo || parsedVideo.promoHandle
+              ? cleanPromo || effectiveVideo.promoHandle
               : postType === 'poster'
                 ? cleanPromo
                 : '',
@@ -256,12 +302,12 @@ export function CreatePostModal({
         text: cleanText,
         posterTheme: postType === 'poster' ? posterTheme : 'none',
         posterImageUrl: postType === 'poster' ? cleanImage : '',
-        platform: postType === 'video_link' ? parsedVideo.platform : 'none',
-        videoUrl: postType === 'video_link' ? parsedVideo.videoUrl : '',
-        videoId: postType === 'video_link' ? parsedVideo.videoId : '',
+        platform: postType === 'video_link' ? effectiveVideo.platform : 'none',
+        videoUrl: postType === 'video_link' ? effectiveVideo.videoUrl : '',
+        videoId: postType === 'video_link' ? effectiveVideo.videoId : '',
         promoHandle:
           postType === 'video_link'
-            ? cleanPromo || parsedVideo.promoHandle
+            ? cleanPromo || effectiveVideo.promoHandle
             : postType === 'poster'
               ? cleanPromo
               : '',
@@ -426,11 +472,17 @@ export function CreatePostModal({
                       parsedVideo.isValid ? 'text-emerald-700' : 'text-rose-600'
                     }`}
                   >
-                    {parsedVideo.isValid
-                      ? `Detected ${platformLabel(parsedVideo.platform)}${
-                          parsedVideo.videoId ? ' video (inline player ready)' : ' profile link'
-                        }`
-                      : 'Enter a valid https YouTube, TikTok, or Instagram URL.'}
+                    {resolvingShort
+                      ? 'Resolving TikTok short link for inline playback...'
+                      : parsedVideo.isValid
+                        ? `Detected ${platformLabel(parsedVideo.platform)}${
+                            parsedVideo.videoId
+                              ? ' video (inline player ready)'
+                              : isTikTokShortLink(videoUrlInput)
+                                ? ' short link (will play on TikTok if unresolvable)'
+                                : ' profile link'
+                          }`
+                        : 'Enter a valid https YouTube, TikTok, or Instagram URL.'}
                   </p>
                 )}
               </div>

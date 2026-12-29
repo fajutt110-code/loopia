@@ -104,13 +104,24 @@ export function parseSocialVideoLink(rawUrl: string): ParsedVideoLink {
     };
   }
 
-  // TikTok (video or profile promo link)
+  // TikTok (full video, mobile/embed/v/item_id, short share link, or profile promo link)
   if (host === 'tiktok.com' || host === 'vm.tiktok.com' || host === 'vt.tiktok.com') {
-    const videoMatch = pathname.match(/\/@([^/]+)\/video\/(\d+)/);
+    const withHandle = pathname.match(/\/@([^/]+)\/(?:video|photo)\/(\d{6,25})/);
+    const genericVideo =
+      pathname.match(/\/(?:video|photo|v)\/(\d{6,25})/) ||
+      pathname.match(/\/embed\/(?:v2\/)?(\d{6,25})/) ||
+      pathname.match(/\/player\/v1\/(\d{6,25})/);
+    const queryItemId = parsed.searchParams.get('item_id') || '';
+    const validQueryId = /^\d{6,25}$/.test(queryItemId) ? queryItemId : '';
     const shortProfileMatch = pathname.match(/^\/@([a-zA-Z0-9_.-]+)/);
-    const videoId = videoMatch ? videoMatch[2] : '';
-    const promoHandle = videoMatch
-      ? `@${videoMatch[1]}`
+
+    const videoId = withHandle
+      ? withHandle[2]
+      : genericVideo
+        ? genericVideo[1]
+        : validQueryId;
+    const promoHandle = withHandle
+      ? `@${withHandle[1]}`
       : shortProfileMatch
         ? `@${shortProfileMatch[1]}`
         : '';
@@ -119,7 +130,7 @@ export function parseSocialVideoLink(rawUrl: string): ParsedVideoLink {
       platform: 'tiktok',
       videoUrl: normalized,
       videoId,
-      embedUrl: videoId ? `https://www.tiktok.com/embed/v2/${videoId}` : null,
+      embedUrl: videoId ? buildTikTokEmbedUrl(videoId) : null,
       thumbnailUrl: null,
       promoHandle,
       isValid: true,
@@ -179,6 +190,72 @@ export function formatCompactCount(count: number): string {
   if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1)}M`;
   if (count >= 1_000) return `${(count / 1_000).toFixed(1)}K`;
   return String(count);
+}
+
+export function buildTikTokEmbedUrl(videoId: string): string {
+  return `https://www.tiktok.com/player/v1/${videoId}?rel=0&music_info=0&description=0&controls=1&progress_bar=1&fullscreen_button=1&play_button=1&volume_control=1`;
+}
+
+export function isTikTokShortLink(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '').replace(/^m\./, '');
+    if (host === 'vm.tiktok.com' || host === 'vt.tiktok.com') return true;
+    if (host === 'tiktok.com' && /^\/t\/[a-zA-Z0-9_-]+/.test(parsed.pathname)) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+const tiktokResolveCache = new Map<string, ParsedVideoLink | null>();
+
+export async function resolveTikTokShortLink(
+  rawUrl: string
+): Promise<ParsedVideoLink | null> {
+  const normalized = sanitizeHttpsUrl(rawUrl);
+  if (!normalized || !isTikTokShortLink(normalized)) return null;
+
+  if (tiktokResolveCache.has(normalized)) {
+    return tiktokResolveCache.get(normalized) ?? null;
+  }
+
+  try {
+    const res = await fetch(
+      `/api/resolve-tiktok?url=${encodeURIComponent(normalized)}`,
+      { method: 'GET' }
+    );
+    if (!res.ok) {
+      tiktokResolveCache.set(normalized, null);
+      return null;
+    }
+    const data = (await res.json()) as {
+      videoId?: string;
+      promoHandle?: string;
+      canonicalUrl?: string;
+    };
+    const videoId = data.videoId && /^\d{6,25}$/.test(data.videoId) ? data.videoId : '';
+    if (!videoId) {
+      tiktokResolveCache.set(normalized, null);
+      return null;
+    }
+    const result: ParsedVideoLink = {
+      platform: 'tiktok',
+      videoUrl: sanitizeHttpsUrl(data.canonicalUrl || normalized) || normalized,
+      videoId,
+      embedUrl: buildTikTokEmbedUrl(videoId),
+      thumbnailUrl: null,
+      promoHandle: (data.promoHandle || '').slice(0, 100),
+      isValid: true,
+    };
+    tiktokResolveCache.set(normalized, result);
+    return result;
+  } catch {
+    tiktokResolveCache.set(normalized, null);
+    return null;
+  }
 }
 
 export function buildConversationId(uidA: string, uidB: string): string {
