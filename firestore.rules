@@ -71,7 +71,7 @@ service cloud.firestore {
           'youtubeUrl', 'tiktokUrl', 'instagramUrl', 'isPublic', 'updatedAt'
         ])
         && data.keys().hasOnly([
-          'uid', 'displayName', 'handle', 'bio', 'photoURL',
+          'uid', 'displayName', 'handle', 'bio', 'photoURL', 'coverUrl',
           'youtubeUrl', 'tiktokUrl', 'instagramUrl', 'isPublic', 'updatedAt'
         ])
         && isValidId(data.uid)
@@ -80,10 +80,45 @@ service cloud.firestore {
         && data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 30 && data.handle.matches('^[a-zA-Z0-9_]+$')
         && data.bio is string && data.bio.size() <= 240
         && isValidExternalUrl(data.photoURL, 500)
+        && (!('coverUrl' in data) || isValidOptionalUrl(data.coverUrl, 500))
         && isValidExternalUrl(data.youtubeUrl, 300)
         && isValidExternalUrl(data.tiktokUrl, 300)
         && isValidExternalUrl(data.instagramUrl, 300)
         && data.isPublic is bool && data.isPublic == true
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidFriendship(data, friendshipId) {
+      return data.keys().hasAll([
+          'participantIds', 'requesterId', 'requesterName', 'requesterHandle', 'requesterPhoto',
+          'recipientId', 'recipientName', 'recipientHandle', 'recipientPhoto',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'participantIds', 'requesterId', 'requesterName', 'requesterHandle', 'requesterPhoto',
+          'recipientId', 'recipientName', 'recipientHandle', 'recipientPhoto',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidConversationId(friendshipId)
+        && data.participantIds is list
+        && data.participantIds.size() == 2
+        && data.participantIds[0] is string && isValidId(data.participantIds[0])
+        && data.participantIds[1] is string && isValidId(data.participantIds[1])
+        && data.participantIds[0] != data.participantIds[1]
+        && friendshipId == (data.participantIds[0] + '_' + data.participantIds[1])
+        && isValidId(data.requesterId)
+        && isValidId(data.recipientId)
+        && data.requesterId != data.recipientId
+        && data.requesterId in data.participantIds
+        && data.recipientId in data.participantIds
+        && data.requesterName is string && data.requesterName.size() >= 1 && data.requesterName.size() <= 60
+        && data.requesterHandle is string && data.requesterHandle.size() >= 2 && data.requesterHandle.size() <= 30 && data.requesterHandle.matches('^[a-zA-Z0-9_]+$')
+        && isValidExternalUrl(data.requesterPhoto, 500)
+        && data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 60
+        && data.recipientHandle is string && data.recipientHandle.size() >= 2 && data.recipientHandle.size() <= 30 && data.recipientHandle.matches('^[a-zA-Z0-9_]+$')
+        && isValidExternalUrl(data.recipientPhoto, 500)
+        && data.status in ['pending', 'accepted']
+        && data.createdAt is timestamp
         && data.updatedAt is timestamp && data.updatedAt == request.time;
     }
 
@@ -405,7 +440,7 @@ service cloud.firestore {
         && isValidProfile(incoming())
         && incoming().uid == existing().uid
         && incoming().diff(existing()).affectedKeys().hasOnly([
-          'displayName', 'handle', 'bio', 'photoURL',
+          'displayName', 'handle', 'bio', 'photoURL', 'coverUrl',
           'youtubeUrl', 'tiktokUrl', 'instagramUrl', 'updatedAt'
         ]);
       allow delete: if false;
@@ -825,6 +860,33 @@ service cloud.firestore {
           'status', 'adminNote', 'updatedAt'
         ]);
       allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // Friend Requests & Accepted Friendships
+    // ---------------------------------------------------------
+    match /friendships/{friendshipId} {
+      allow get: if isSignedIn() && isValidConversationId(friendshipId)
+        && (resource == null || request.auth.uid in existing().participantIds || isAdmin());
+      allow list: if isSignedIn()
+        && (request.auth.uid in existing().participantIds || isAdmin());
+      allow create: if isVerifiedUser() && isValidConversationId(friendshipId)
+        && isValidFriendship(incoming(), friendshipId)
+        && incoming().requesterId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser() && isValidConversationId(friendshipId)
+        && isValidFriendship(incoming(), friendshipId)
+        && existing().status == 'pending'
+        && incoming().status == 'accepted'
+        && existing().recipientId == request.auth.uid
+        && incoming().participantIds == existing().participantIds
+        && incoming().requesterId == existing().requesterId
+        && incoming().recipientId == existing().recipientId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidConversationId(friendshipId)
+        && request.auth.uid in existing().participantIds;
     }
   }
 }

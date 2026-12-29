@@ -10,6 +10,7 @@
         "handle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
         "bio": { "type": "string", "maxLength": 240 },
         "photoURL": { "type": "string", "maxLength": 500 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
         "youtubeUrl": { "type": "string", "maxLength": 300 },
         "tiktokUrl": { "type": "string", "maxLength": 300 },
         "instagramUrl": { "type": "string", "maxLength": 300 },
@@ -29,6 +30,26 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or accepted friendship between two users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "requesterHandle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
+        "requesterPhoto": { "type": "string", "maxLength": 500 },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "recipientHandle": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-zA-Z0-9_]+$" },
+        "recipientPhoto": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "requesterId", "requesterName", "requesterHandle", "requesterPhoto", "recipientId", "recipientName", "recipientHandle", "recipientPhoto", "status", "createdAt", "updatedAt"]
     },
     "Post": {
       "title": "Social Post",
@@ -343,6 +364,10 @@
     "/paymentRequests/{requestId}": {
       "schema": { "$ref": "#/entities/PaymentRequest" },
       "description": "JazzCash TID verification requests awaiting admin review."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friend requests and accepted friendships between users."
     }
   }
 }

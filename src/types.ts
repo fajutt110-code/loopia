@@ -43,10 +43,29 @@ export interface Profile {
   handle: string;
   bio: string;
   photoURL: string;
+  coverUrl?: string;
   youtubeUrl: string;
   tiktokUrl: string;
   instagramUrl: string;
   isPublic: boolean;
+  updatedAt?: Timestamp;
+}
+
+export type FriendshipStatus = 'pending' | 'accepted';
+
+export interface Friendship {
+  id: string;
+  participantIds: string[];
+  requesterId: string;
+  requesterName: string;
+  requesterHandle: string;
+  requesterPhoto: string;
+  recipientId: string;
+  recipientName: string;
+  recipientHandle: string;
+  recipientPhoto: string;
+  status: FriendshipStatus;
+  createdAt?: Timestamp;
   updatedAt?: Timestamp;
 }
 

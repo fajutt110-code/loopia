@@ -44,6 +44,7 @@ import {
 } from './firebase';
 import type {
   AppSettings,
+  Friendship,
   Group,
   NavTab,
   Page,
@@ -103,6 +104,7 @@ export default function App() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
   const [pages, setPages] = useState<Page[]>([]);
+  const [friendships, setFriendships] = useState<Friendship[]>([]);
   const [joinedGroupIds, setJoinedGroupIds] = useState<Set<string>>(new Set());
   const [followedPageIds, setFollowedPageIds] = useState<Set<string>>(new Set());
   const [loadingPosts, setLoadingPosts] = useState(true);
@@ -446,6 +448,25 @@ export default function App() {
       () => undefined
     );
 
+    const friendshipsQuery = query(
+      collection(db, 'friendships'),
+      where('participantIds', 'array-contains', profile.uid),
+      limit(100)
+    );
+    const unsubFriendships = onSnapshot(
+      friendshipsQuery,
+      (snap) => {
+        const items: Friendship[] = snap.docs
+          .map((d) => ({
+            id: d.id,
+            ...(d.data() as Omit<Friendship, 'id'>),
+          }))
+          .sort((a, b) => getMillis(b.updatedAt) - getMillis(a.updatedAt));
+        setFriendships(items);
+      },
+      (err) => handleFirestoreError(err, OperationType.LIST, 'friendships')
+    );
+
     return () => {
       unsubPosts();
       unsubGroups();
@@ -453,6 +474,7 @@ export default function App() {
       unsubSettings();
       unsubMyEnt();
       unsubPro();
+      unsubFriendships();
     };
   }, [authReady, profile?.uid]);
 
@@ -560,6 +582,7 @@ export default function App() {
     setSelectedPageId(null);
     setViewedProfileId(null);
     setActiveConversationId(null);
+    setFriendships([]);
   };
 
   const openCreateModal = (
@@ -792,9 +815,14 @@ export default function App() {
               type="button"
               onClick={() => handleNavClick('profile')}
               aria-label="Open profile"
-              className="md:hidden p-1 rounded-full cursor-pointer"
+              className="md:hidden relative p-1 rounded-full cursor-pointer"
             >
               <Avatar src={profile.photoURL} name={profile.displayName} size="xs" />
+              {friendships.some(
+                (f) => f.status === 'pending' && f.recipientId === profile.uid
+              ) && (
+                <span className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white" />
+              )}
             </button>
             <button
               type="button"
@@ -1200,6 +1228,7 @@ export default function App() {
               proUserIds={proUserIds}
               joinedGroupIds={joinedGroupIds}
               followedPageIds={followedPageIds}
+              friendships={friendships}
               onLimitsChanged={setUserLimits}
               onOpenCreateVideo={() => openCreateModal('video_link')}
               onOpenAuthor={handleOpenAuthor}
@@ -1292,14 +1321,17 @@ export default function App() {
               appSettings={appSettings}
               myEntitlement={myEntitlement}
               proUserIds={proUserIds}
+              friendships={friendships}
               isAdmin={isAdmin}
               ownedPagesCount={ownedPages.length}
               createdGroupsCount={createdGroups.length}
               onLimitsChanged={setUserLimits}
               onOpenRules={() => setRulesModalOpen(true)}
+              onOpenCreatePost={(type) => openCreateModal(type || 'video_link')}
               onProfileUpdated={(updated) => setProfile(updated)}
               onSignOut={handleSignOut}
               onBack={handleGoBack}
+              onOpenProfile={handleOpenAuthor}
               onMessageUser={handleStartChatWithUser}
               onOpenSpace={handleOpenSpace}
             />
