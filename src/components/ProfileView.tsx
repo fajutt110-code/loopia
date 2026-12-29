@@ -159,7 +159,7 @@ export function ProfileView({
 
   return (
     <div className="space-y-5">
-      {!isMe && onBack && (
+      {onBack && (
         <button
           type="button"
           onClick={onBack}

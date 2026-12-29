@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
   collection,
@@ -13,6 +13,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import {
+  ArrowLeft,
   BadgeCheck,
   Clock,
   Compass,
@@ -121,6 +122,93 @@ export default function App() {
   const [createDefaultSpace, setCreateDefaultSpace] = useState<
     { type: SpaceType; id: string; name: string } | undefined
   >(undefined);
+
+  type NavSnapshot = {
+    tab: NavTab;
+    groupId: string | null;
+    pageId: string | null;
+    profileId: string | null;
+    conversationId: string | null;
+  };
+  const isPoppingRef = useRef(false);
+  const hasSeededHistoryRef = useRef(false);
+  const lastSnapKeyRef = useRef('');
+  const historyStackRef = useRef<NavSnapshot[]>([]);
+
+  useEffect(() => {
+    if (!profile) {
+      hasSeededHistoryRef.current = false;
+      historyStackRef.current = [];
+      lastSnapKeyRef.current = '';
+      return;
+    }
+    const snap: NavSnapshot = {
+      tab: activeTab,
+      groupId: selectedGroupId,
+      pageId: selectedPageId,
+      profileId: viewedProfileId,
+      conversationId: activeConversationId,
+    };
+    const key = JSON.stringify(snap);
+
+    if (!hasSeededHistoryRef.current) {
+      hasSeededHistoryRef.current = true;
+      lastSnapKeyRef.current = key;
+      historyStackRef.current = [snap];
+      try {
+        window.history.replaceState({ loopiaNav: snap }, '');
+      } catch {
+        // Ignore history restrictions in sandboxed frames
+      }
+      return;
+    }
+
+    if (isPoppingRef.current) {
+      isPoppingRef.current = false;
+      lastSnapKeyRef.current = key;
+      return;
+    }
+
+    if (key === lastSnapKeyRef.current) return;
+    lastSnapKeyRef.current = key;
+    historyStackRef.current.push(snap);
+    if (historyStackRef.current.length > 40) {
+      historyStackRef.current.shift();
+    }
+    try {
+      window.history.pushState({ loopiaNav: snap }, '');
+    } catch {
+      // Ignore history restrictions in sandboxed frames
+    }
+  }, [profile, activeTab, selectedGroupId, selectedPageId, viewedProfileId, activeConversationId]);
+
+  useEffect(() => {
+    const onPopState = (event: PopStateEvent) => {
+      const state = event.state as { loopiaNav?: NavSnapshot } | null;
+      const target: NavSnapshot = state?.loopiaNav || {
+        tab: 'feed',
+        groupId: null,
+        pageId: null,
+        profileId: null,
+        conversationId: null,
+      };
+      if (historyStackRef.current.length > 1) {
+        historyStackRef.current.pop();
+      } else {
+        historyStackRef.current = [target];
+      }
+      isPoppingRef.current = true;
+      setCreateModalOpen(false);
+      setRulesModalOpen(false);
+      setActiveTab(target.tab);
+      setSelectedGroupId(target.groupId);
+      setSelectedPageId(target.pageId);
+      setViewedProfileId(target.profileId);
+      setActiveConversationId(target.conversationId);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     testConnection();
@@ -590,23 +678,70 @@ export default function App() {
     if (id === 'pages') setSelectedPageId(null);
   };
 
+  const canGoBack =
+    activeTab !== 'feed' ||
+    Boolean(selectedGroupId) ||
+    Boolean(selectedPageId) ||
+    Boolean(activeConversationId);
+
+  const handleGoBack = () => {
+    if (createModalOpen) {
+      setCreateModalOpen(false);
+      return;
+    }
+    if (rulesModalOpen) {
+      setRulesModalOpen(false);
+      return;
+    }
+    if (historyStackRef.current.length > 1) {
+      try {
+        window.history.back();
+        return;
+      } catch {
+        // Fallback to manual step back below
+      }
+    }
+    if (selectedGroupId) {
+      setSelectedGroupId(null);
+    } else if (selectedPageId) {
+      setSelectedPageId(null);
+    } else if (activeConversationId) {
+      setActiveConversationId(null);
+    } else {
+      setActiveTab('feed');
+      setViewedProfileId(null);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F7F8FA] pb-20 md:pb-10">
       {/* Top Bar Contract: [Brand] — [5 single-line nav links] — [1 primary action] */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8EBF0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[52px] md:h-16 flex items-center justify-between gap-8">
-          <button
-            type="button"
-            onClick={() => handleNavClick('feed')}
-            className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <img
-              src="/pwa-192x192.png"
-              alt=""
-              className="w-7 h-7 rounded-lg shrink-0"
-            />
-            Loopia
-          </button>
+          <div className="flex items-center gap-1.5 min-w-0 shrink-0">
+            {canGoBack && (
+              <button
+                type="button"
+                onClick={handleGoBack}
+                aria-label="Go back"
+                className="p-2 -ml-1.5 rounded-lg text-[#111827] hover:bg-[#F3F4F6] active:scale-95 transition-all cursor-pointer shrink-0"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => handleNavClick('feed')}
+              className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <img
+                src="/pwa-192x192.png"
+                alt=""
+                className="w-7 h-7 rounded-lg shrink-0"
+              />
+              Loopia
+            </button>
+          </div>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5B6472]">
             {navItems.map((item) => {
@@ -1164,11 +1299,7 @@ export default function App() {
               onOpenRules={() => setRulesModalOpen(true)}
               onProfileUpdated={(updated) => setProfile(updated)}
               onSignOut={handleSignOut}
-              onBack={
-                viewedProfileId && viewedProfileId !== profile.uid
-                  ? () => setActiveTab('feed')
-                  : undefined
-              }
+              onBack={handleGoBack}
               onMessageUser={handleStartChatWithUser}
               onOpenSpace={handleOpenSpace}
             />
