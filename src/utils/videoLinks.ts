@@ -258,6 +258,111 @@ export async function resolveTikTokShortLink(
   }
 }
 
+export function buildCreatorProfileUrl(
+  platform: VideoPlatform,
+  rawHandle?: string
+): string | null {
+  if (!rawHandle) return null;
+  const trimmed = rawHandle.trim();
+  if (!trimmed) return null;
+
+  // Allow direct safe profile URLs for the matching platform
+  if (/^https?:\/\//i.test(trimmed)) {
+    const safe = sanitizeHttpsUrl(trimmed);
+    if (!safe) return null;
+    try {
+      const host = new URL(safe).hostname.toLowerCase().replace(/^www\./, '');
+      if (platform === 'youtube' && host.endsWith('youtube.com')) return safe;
+      if (platform === 'tiktok' && host.endsWith('tiktok.com')) return safe;
+      if (platform === 'instagram' && host.endsWith('instagram.com')) return safe;
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  const clean = trimmed.replace(/^@+/, '').trim();
+  if (!/^[a-zA-Z0-9_.-]{1,60}$/.test(clean)) return null;
+
+  switch (platform) {
+    case 'youtube':
+      return `https://www.youtube.com/@${encodeURIComponent(clean)}`;
+    case 'tiktok':
+      return `https://www.tiktok.com/@${encodeURIComponent(clean)}`;
+    case 'instagram':
+      return `https://www.instagram.com/${encodeURIComponent(clean)}/`;
+    default:
+      return null;
+  }
+}
+
+export interface YouTubeAuthorInfo {
+  authorName: string;
+  authorUrl: string;
+  handle: string;
+}
+
+const ytAuthorCache = new Map<string, YouTubeAuthorInfo | null>();
+
+export async function fetchYouTubeAuthor(
+  rawUrl: string
+): Promise<YouTubeAuthorInfo | null> {
+  const parsed = parseSocialVideoLink(rawUrl);
+  if (!parsed.isValid || parsed.platform !== 'youtube' || !parsed.videoId) {
+    return null;
+  }
+  const cacheKey = parsed.videoId;
+  if (ytAuthorCache.has(cacheKey)) {
+    return ytAuthorCache.get(cacheKey) ?? null;
+  }
+
+  try {
+    const target = `https://www.youtube.com/watch?v=${parsed.videoId}`;
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(target)}&format=json`,
+      { method: 'GET' }
+    );
+    if (!res.ok) {
+      ytAuthorCache.set(cacheKey, null);
+      return null;
+    }
+    const data = (await res.json()) as {
+      author_name?: string;
+      author_url?: string;
+    };
+    const safeUrl = sanitizeHttpsUrl(data.author_url || '');
+    if (!safeUrl) {
+      ytAuthorCache.set(cacheKey, null);
+      return null;
+    }
+    let host = '';
+    let handle = '';
+    try {
+      const u = new URL(safeUrl);
+      host = u.hostname.toLowerCase().replace(/^www\./, '');
+      const m = u.pathname.match(/^\/@([a-zA-Z0-9_.-]+)/);
+      if (m) handle = `@${m[1]}`;
+    } catch {
+      ytAuthorCache.set(cacheKey, null);
+      return null;
+    }
+    if (host !== 'youtube.com' && !host.endsWith('.youtube.com')) {
+      ytAuthorCache.set(cacheKey, null);
+      return null;
+    }
+    const info: YouTubeAuthorInfo = {
+      authorName: (data.author_name || '').slice(0, 80),
+      authorUrl: safeUrl,
+      handle: handle || (data.author_name ? `@${data.author_name.replace(/\s+/g, '')}`.slice(0, 40) : ''),
+    };
+    ytAuthorCache.set(cacheKey, info);
+    return info;
+  } catch {
+    ytAuthorCache.set(cacheKey, null);
+    return null;
+  }
+}
+
 export function buildConversationId(uidA: string, uidB: string): string {
   return [uidA, uidB].sort().join('_');
 }

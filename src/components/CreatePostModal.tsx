@@ -25,6 +25,7 @@ import {
 } from '../utils/limits';
 import { checkContentModeration } from '../utils/moderation';
 import {
+  fetchYouTubeAuthor,
   isTikTokShortLink,
   parseSocialVideoLink,
   platformLabel,
@@ -75,6 +76,7 @@ export function CreatePostModal({
   const [text, setText] = useState('');
   const [videoUrlInput, setVideoUrlInput] = useState('');
   const [promoHandle, setPromoHandle] = useState(`@${currentProfile.handle}`);
+  const [promoTouched, setPromoTouched] = useState(false);
   const [posterTheme, setPosterTheme] = useState<PosterTheme>('cobalt');
   const [posterImageUrl, setPosterImageUrl] = useState('');
   const [destinationKey, setDestinationKey] = useState<string>(
@@ -116,6 +118,29 @@ export function CreatePostModal({
       window.clearTimeout(timer);
     };
   }, [open, postType, videoUrlInput, rawParsedVideo.isValid, rawParsedVideo.videoId]);
+
+  // Auto-fill source account mention from pasted video link (unless user edited it)
+  useEffect(() => {
+    if (!open || postType !== 'video_link' || promoTouched) return;
+    if (!parsedVideo.isValid) return;
+
+    if (parsedVideo.promoHandle) {
+      setPromoHandle(parsedVideo.promoHandle);
+      return;
+    }
+
+    if (parsedVideo.platform === 'youtube' && parsedVideo.videoId) {
+      let active = true;
+      fetchYouTubeAuthor(videoUrlInput).then((info) => {
+        if (active && info?.handle) {
+          setPromoHandle(info.handle);
+        }
+      });
+      return () => {
+        active = false;
+      };
+    }
+  }, [open, postType, promoTouched, parsedVideo.isValid, parsedVideo.promoHandle, parsedVideo.platform, parsedVideo.videoId, videoUrlInput]);
 
   if (!open) return null;
 
@@ -498,14 +523,17 @@ export function CreatePostModal({
 
               <div>
                 <label className="block text-xs font-medium text-[#5B6472] mb-1.5">
-                  Promo handle or channel tag (optional)
+                  Source account mention / promo handle (clickable)
                 </label>
                 <input
                   type="text"
                   value={promoHandle}
-                  onChange={(e) => setPromoHandle(e.target.value)}
+                  onChange={(e) => {
+                    setPromoTouched(true);
+                    setPromoHandle(e.target.value);
+                  }}
                   maxLength={100}
-                  placeholder="@yourchannel"
+                  placeholder="@sourcechannel"
                   className="w-full h-10 px-3.5 rounded-xl bg-[#F7F8FA] border border-[#E8EBF0] text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB] focus:bg-white"
                 />
               </div>
